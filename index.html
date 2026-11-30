@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestion de Pépinière des Plantes & Météo Agricole">
+    <link rel="stylesheet" href="./css/output.css">
+    <link rel="icon" href="./assets/icons/icon-argi.jpg" type="image/jpeg">
+    <title>FloraDesk | Gestion de Plantes</title>
+</head>
+<body class="min-h-screen bg-[#f6f8f5] font-['DM_Sans'] text-slate-800">
+    <!-- Application -->
+    <div class="min-h-screen">
+        <!-- Sidebar -->
+        <aside class="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-slate-200/80 bg-white lg:flex">
+
+            <!-- Logo -->
+            <div class="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white">
+                    <img src="./assets/icons/icon-argi.jpg" class="rounded-full" alt="logo website">
+                </div>
+
+                <div>
+                    <h1 class="font-['Manrope'] text-xl font-extrabold tracking-tight text-slate-900">
+                        Flora<span class="text-emerald-700">Desk</span>
+                    </h1>
+                    <p class="text-[11px] font-medium tracking-wide text-slate-400">
+                        NURSERY MANAGEMENT
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 space-y-7 px-4 py-7" aria-label="Main navigation">
+
+                <div>
+                    <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                        Workspace
+                    </p>
+
+                    <div class="space-y-1">
+                        <a href="#dashboard"
+                           class="flex items-center gap-3 rounded-xl bg-emerald-50 px-3 py-3 text-sm font-semibold text-emerald-800">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                            </svg>
+                            Dashboard
+                        </a>
+
+                        <a href="#inventory"
+                           class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-900">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/>
+                                <path d="M4 7.5 12 12l8-4.5M12 12v9"/>
+                            </svg>
+                            Plant inventory
+                        </a>
+
+                        <a href="#weather"
+                           class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-900">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M7 18a4 4 0 1 1 0-8 5.5 5.5 0 0 1 10.7 1.5A3.5 3.5 0 1 1 18 18z"/>
+                                <path d="M12 2v2M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4"/>
+                            </svg>
+                            Weather
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                        Management
+                    </p>
+
+                    <div class="space-y-1">
+                        <a href="#inventory"
+                           class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-900">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 3v18M3 12h18"/>
+                                <circle cx="12" cy="12" r="9"/>
+                            </svg>
+                            Stock monitoring
+                        </a>
+
+                        <a href="#add-plant"
+                           class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-900">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 5v14M5 12h14"/>
+                                <rect x="3" y="3" width="18" height="18" rx="4"/>
+                            </svg>
+                            Add a plant
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Sidebar bottom -->
+            <div class="m-4 rounded-2xl bg-emerald-50 p-4">
+                <div class="mb-2 flex items-center gap-2">
+                    <svg class="h-5 w-5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 3v18M5 12h14"/>
+                        <path d="M12 3c-5 3-7 7-7 9a7 7 0 0 0 14 0c0-2-2-6-7-9z"/>
+                    </svg>
+                    <p class="text-sm font-bold text-emerald-900">Grow sustainably</p>
+                </div>
+                <p class="text-xs leading-5 text-emerald-800/75">
+                    Keep your nursery organized and your plants thriving.
+                </p>
+            </div>
+
+            <!-- User profile -->
+            <div class="flex items-center gap-3 border-t border-slate-100 px-5 py-4">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-sm font-bold text-slate-600">
+                    IM
+                </div>
+                <div class="min-w-0">
+                    <p class="truncate text-sm font-semibold text-slate-800">Ismail Mrakna</p>
+                    <p class="text-xs text-slate-400">Administrator</p>
+                </div>
+            </div>
+        </aside>
+        <!-- Main content -->
+        <main id="dashboard" class="lg:ml-64">
+
+            <!-- Topbar -->
+            <header class="sticky top-0 z-10 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
+                <div class="flex min-h-20 items-center justify-between gap-4 px-5 sm:px-8">
+
+                    <div class="flex items-center gap-3">
+                        <!-- Mobile logo -->
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white lg:hidden">
+                            <img class="rounded-full" src="./assets/icons/icon-argi.jpg" alt="logo of web site">
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-medium text-slate-400">Monday, November 30, 2026</p>
+                            <h2 class="font-['Manrope'] text-lg font-bold text-slate-900 sm:text-xl">
+                                Overview
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 sm:flex">
+                            <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="m16 16 4 4"/>
+                            </svg>
+                            <span class="text-xs text-slate-400">Search...</span>
+                            <span class="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] text-slate-400">⌘ K</span>
+                        </div>
+
+                        <button type="button" aria-label="Notifications"
+                                class="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                                <path d="M10 21h4"/>
+                            </svg>
+                            <span class="absolute right-2 top-2 h-2 w-2 rounded-full border-2 border-white bg-rose-500"></span>
+                        </button>
+
+                        <div class="hidden h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-800 sm:flex">
+                            IM
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard content -->
+            <div class="mx-auto max-w-[1600px] space-y-8 px-5 py-8 sm:px-8">
+
+                <!-- Welcome -->
+                <section class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+                    <div>
+                        <p class="mb-2 text-sm font-medium text-emerald-700">
+                            Your nursery at a glance
+                        </p>
+                        <h1 class="font-['Manrope'] text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                            Good morning, Ismail <span aria-hidden="true">🌿</span>
+                        </h1>
+                        <p class="mt-2 text-sm text-slate-500">
+                            Here's what's happening in your nursery today.
+                        </p>
+                    </div>
+
+                    <a href="#add-plant"
+                       class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-900/10 transition hover:bg-emerald-800">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        Add new plant
+                    </a>
+                </section>
+
+                <!-- KPI cards -->
+                <section aria-label="Nursery statistics" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+
+                    <!-- Plants -->
+                    <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-900/[0.02]">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500">Plant references</p>
+                                <p class="mt-3 font-['Manrope'] text-3xl font-extrabold tracking-tight text-slate-900">
+                                    24
+                                </p>
+                            </div>
+                            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M20 4c-8 0-14 4-14 11a5 5 0 0 0 5 5c7 0 11-6 9-14Z"/>
+                                    <path d="M4 20c4-6 8-9 13-12"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2 text-xs">
+                            <span class="rounded-full bg-emerald-50 px-2 py-1 font-semibold text-emerald-700">
+                                +3 new
+                            </span>
+                            <span class="text-slate-400">this month</span>
+                        </div>
+                    </article>
+
+                    <!-- Quantity -->
+                    <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-900/[0.02]">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500">Total quantity</p>
+                                <p class="mt-3 font-['Manrope'] text-3xl font-extrabold tracking-tight text-slate-900">
+                                    1,248 <span class="text-base font-semibold text-slate-400">units</span>
+                                </p>
+                            </div>
+                            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/>
+                                    <path d="M4 7.5 12 12l8-4.5M12 12v9"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2 text-xs">
+                            <span class="rounded-full bg-blue-50 px-2 py-1 font-semibold text-blue-700">
+                                In stock
+                            </span>
+                            <span class="text-slate-400">across all references</span>
+                        </div>
+                    </article>
+
+                    <!-- Value -->
+                    <article class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-900/[0.02] sm:col-span-2 xl:col-span-1">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500">Estimated stock value</p>
+                                <p class="mt-3 font-['Manrope'] text-3xl font-extrabold tracking-tight text-slate-900">
+                                    18,450 <span class="text-base font-semibold text-slate-400">DH</span>
+                                </p>
+                            </div>
+                            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M15 8.5c-.7-.7-1.7-1-3-1-1.7 0-3 .9-3 2.3 0 1.3 1.1 1.8 3 2.2s3 .9 3 2.3-1.3 2.4-3 2.4c-1.3 0-2.5-.4-3.3-1.2M12 5v14"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2 text-xs">
+                            <span class="rounded-full bg-amber-50 px-2 py-1 font-semibold text-amber-700">
+                                Inventory
+                            </span>
+                            <span class="text-slate-400">based on unit prices</span>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Weather and stock alerts -->
+                <section class="grid gap-5 xl:grid-cols-3">
+
+                    <!-- Weather -->
+                    <article id="weather" class="relative overflow-hidden rounded-2xl bg-emerald-900 p-6 text-white xl:col-span-2">
+                        <div class="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-emerald-700/40 blur-3xl"></div>
+                        <div class="absolute bottom-0 right-20 h-40 w-40 rounded-full bg-lime-400/10 blur-3xl"></div>
+
+                        <div class="relative">
+                            <div class="flex flex-wrap items-start justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center gap-2 text-sm font-medium text-emerald-100">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                            <path d="M12 21s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13Z"/>
+                                            <circle cx="12" cy="8" r="2.5"/>
+                                        </svg>
+                                        Local weather
+                                    </div>
+                                    <h2 class="mt-2 font-['Manrope'] text-xl font-bold">
+                                        Safi, Morocco
+                                    </h2>
+                                    <p class="mt-1 text-sm text-emerald-100/70">
+                                        Current conditions
+                                    </p>
+                                </div>
+
+                                <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-emerald-50">
+                                    Weather overview
+                                </span>
+                            </div>
+
+                            <div class="mt-7 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+                                <div class="flex items-center gap-5">
+                                    <svg class="h-20 w-20 text-amber-300" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3">
+                                        <circle cx="40" cy="40" r="15" fill="currentColor" stroke="none"/>
+                                        <path d="M40 7v9M40 64v9M7 40h9M64 40h9M16.7 16.7l6.4 6.4M56.9 56.9l6.4 6.4M63.3 16.7l-6.4 6.4M23.1 56.9l-6.4 6.4" stroke-linecap="round"/>
+                                    </svg>
+
+                                    <div>
+                                        <p class="font-['Manrope'] text-5xl font-extrabold tracking-tight">
+                                            22°
+                                        </p>
+                                        <p class="mt-1 text-sm font-medium text-emerald-100">
+                                            Mostly sunny
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-4 sm:gap-6">
+                                    <div>
+                                        <p class="text-xs text-emerald-100/60">Humidity</p>
+                                        <p class="mt-2 text-lg font-bold">64%</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-emerald-100/60">Wind</p>
+                                        <p class="mt-2 text-lg font-bold">14 km/h</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-emerald-100/60">Rain</p>
+                                        <p class="mt-2 text-lg font-bold">10%</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+                                <p class="text-xs text-emerald-100/60">
+                                    Sample weather data for the UI design
+                                </p>
+                                <a href="#weather" class="text-xs font-semibold text-white hover:text-emerald-200">
+                                    View forecast →
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Stock alerts -->
+                    <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm shadow-slate-900/[0.02]">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="font-['Manrope'] text-lg font-bold text-slate-900">
+                                    Stock alerts
+                                </h2>
+                                <p class="mt-1 text-xs text-slate-400">
+                                    Plants that need attention
+                                </p>
+                            </div>
+                            <span class="flex h-8 min-w-8 items-center justify-center rounded-full bg-rose-50 px-2 text-xs font-bold text-rose-700">
+                                3
+                            </span>
+                        </div>
+
+                        <div class="mt-5 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path d="M12 3v18M5 12h14"/>
+                                        <path d="M12 3c-5 3-7 7-7 9a7 7 0 0 0 14 0c0-2-2-6-7-9z"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="truncate text-sm font-semibold text-slate-800">Monstera Deliciosa</p>
+                                    <p class="text-xs text-slate-400">Only 4 units left</p>
+                                </div>
+                                <span class="rounded-full bg-rose-50 px-2 py-1 text-[10px] font-bold text-rose-700">
+                                    Critical
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path d="M12 3v18M5 12h14"/>
+                                        <path d="M12 3c-5 3-7 7-7 9a7 7 0 0 0 14 0c0-2-2-6-7-9z"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="truncate text-sm font-semibold text-slate-800">Lavender</p>
+                                    <p class="text-xs text-slate-400">Only 5 units left</p>
+                                </div>
+                                <span class="rounded-full bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700">
+                                    Low
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path d="M12 3v18M5 12h14"/>
+                                        <path d="M12 3c-5 3-7 7-7 9a7 7 0 0 0 14 0c0-2-2-6-7-9z"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="truncate text-sm font-semibold text-slate-800">Aloe Vera</p>
+                                    <p class="text-xs text-slate-400">Only 2 units left</p>
+                                </div>
+                                <span class="rounded-full bg-rose-50 px-2 py-1 text-[10px] font-bold text-rose-700">
+                                    Critical
+                                </span>
+                            </div>
+                        </div>
+
+                        <a href="#inventory" class="mt-5 block border-t border-slate-100 pt-4 text-center text-xs font-semibold text-emerald-700 hover:text-emerald-900">
+                            View all inventory →
+                        </a>
+                    </article>
+                </section>
+
+                <!-- Inventory -->
+                <section id="inventory" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/[0.02]">
+
+                    <!-- Inventory header -->
+                    <div class="flex flex-col justify-between gap-4 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:px-6">
+                        <div>
+                            <h2 class="font-['Manrope'] text-xl font-bold text-slate-900">
+                                Plant inventory
+                            </h2>
+                            <p class="mt-1 text-sm text-slate-400">
+                                Manage and monitor your nursery plants
+                            </p>
+                        </div>
+
+                        <a href="#add-plant"
+                           class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+                            Add plant
+                        </a>
+                    </div>
+
+                    <!-- Search and filters -->
+                    <div class="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:px-6">
+
+                        <div class="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
+                            <svg class="h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="m16 16 4 4"/>
+                            </svg>
+                            <label for="plant-search" class="sr-only">Search plants</label>
+                            <input
+                                id="plant-search"
+                                type="search"
+                                placeholder="Search plants..."
+                                class="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
+                            >
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <label for="category-filter" class="sr-only">Filter by category</label>
+                            <select id="category-filter"
+                                    class="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-emerald-600">
+                                <option>All categories</option>
+                                <option>Indoor</option>
+                                <option>Outdoor</option>
+                                <option>Succulent</option>
+                            </select>
+
+                            <label for="stock-filter" class="sr-only">Filter by stock status</label>
+                            <select id="stock-filter"
+                                    class="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-emerald-600">
+                                <option>All stock</option>
+                                <option>In stock</option>
+                                <option>Low stock</option>
+                                <option>Critical stock</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[850px] text-left">
+                            <thead class="bg-slate-50/80">
+                                <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                    <th scope="col" class="px-6 py-4">Plant</th>
+                                    <th scope="col" class="px-4 py-4">Category</th>
+                                    <th scope="col" class="px-4 py-4">Exposure</th>
+                                    <th scope="col" class="px-4 py-4">Quantity</th>
+                                    <th scope="col" class="px-4 py-4">Unit price</th>
+                                    <th scope="col" class="px-4 py-4">Stock status</th>
+                                    <th scope="col" class="px-6 py-4 text-right">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody class="divide-y divide-slate-100">
+
+                                <!-- Plant 1 -->
+                                <tr class="transition hover:bg-slate-50/70">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-2xl">
+                                                🌿
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-semibold text-slate-800">Monstera Deliciosa</p>
+                                                <p class="mt-0.5 text-xs text-slate-400">MON-001</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700">Indoor</span>
+                                    </td>
+                                    <td class="px-4 py-4 text-sm text-slate-500">Indirect light</td>
+                                    <td class="px-4 py-4 text-sm font-semibold text-slate-800">4 units</td>
+                                    <td class="px-4 py-4 text-sm text-slate-600">120 DH</td>
+                                    <td class="px-4 py-4">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                                            Critical
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button type="button" aria-label="More actions for Monstera Deliciosa" class="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                                                <circle cx="5" cy="12" r="1.5"/>
+                                                <circle cx="12" cy="12" r="1.5"/>
+                                                <circle cx="19" cy="12" r="1.5"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Plant 2 -->
+                                <tr class="transition hover:bg-slate-50/70">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lime-50 text-2xl">
+                                                🌵
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-semibold text-slate-800">Aloe Vera</p>
+                                                <p class="mt-0.5 text-xs text-slate-400">ALO-002</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-700">Succulent</span>
+                                    </td>
+                                    <td class="px-4 py-4 text-sm text-slate-500">Full sun</td>
+                                    <td class="px-4 py-4 text-sm font-semibold text-slate-800">2 units</td>
+                                    <td class="px-4 py-4 text-sm text-slate-600">45 DH</td>
+                                    <td class="px-4 py-4">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                                            Critical
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button type="button" aria-label="More actions for Aloe Vera" class="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                                                <circle cx="5" cy="12" r="1.5"/>
+                                                <circle cx="12" cy="12" r="1.5"/>
+                                                <circle cx="19" cy="12" r="1.5"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Plant 3 -->
+                                <tr class="transition hover:bg-slate-50/70">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-2xl">
+                                                🪻
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-semibold text-slate-800">Lavender</p>
+                                                <p class="mt-0.5 text-xs text-slate-400">LAV-003</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-medium text-blue-700">Outdoor</span>
+                                    </td>
+                                    <td class="px-4 py-4 text-sm text-slate-500">Full sun</td>
+                                    <td class="px-4 py-4 text-sm font-semibold text-slate-800">5 units</td>
+                                    <td class="px-4 py-4 text-sm text-slate-600">35 DH</td>
+                                    <td class="px-4 py-4">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-700">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                                            Low stock
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button type="button" aria-label="More actions for Lavender" class="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                                                <circle cx="5" cy="12" r="1.5"/>
+                                                <circle cx="12" cy="12" r="1.5"/>
+                                                <circle cx="19" cy="12" r="1.5"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Plant 4 -->
+                                <tr class="transition hover:bg-slate-50/70">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-2xl">
+                                                🌱
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-semibold text-slate-800">Ficus Elastica</p>
+                                                <p class="mt-0.5 text-xs text-slate-400">FIC-004</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700">Indoor</span>
+                                    </td>
+                                    <td class="px-4 py-4 text-sm text-slate-500">Indirect light</td>
+                                    <td class="px-4 py-4 text-sm font-semibold text-slate-800">18 units</td>
+                                    <td class="px-4 py-4 text-sm text-slate-600">95 DH</td>
+                                    <td class="px-4 py-4">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                            In stock
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button type="button" aria-label="More actions for Ficus Elastica" class="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                                                <circle cx="5" cy="12" r="1.5"/>
+                                                <circle cx="12" cy="12" r="1.5"/>
+                                                <circle cx="19" cy="12" r="1.5"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Plant 5 -->
+                                <tr class="transition hover:bg-slate-50/70">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pink-50 text-2xl">
+                                                🌸
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-semibold text-slate-800">Peace Lily</p>
+                                                <p class="mt-0.5 text-xs text-slate-400">PEA-005</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700">Indoor</span>
+                                    </td>
+                                    <td class="px-4 py-4 text-sm text-slate-500">Partial shade</td>
+                                    <td class="px-4 py-4 text-sm font-semibold text-slate-800">32 units</td>
+                                    <td class="px-4 py-4 text-sm text-slate-600">80 DH</td>
+                                    <td class="px-4 py-4">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                            In stock
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button type="button" aria-label="More actions for Peace Lily" class="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                                                <circle cx="5" cy="12" r="1.5"/>
+                                                <circle cx="12" cy="12" r="1.5"/>
+                                                <circle cx="19" cy="12" r="1.5"/>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Table footer -->
+                    <div class="flex flex-col justify-between gap-3 border-t border-slate-100 px-6 py-4 sm:flex-row sm:items-center">
+                        <p class="text-xs text-slate-400">
+                            Showing <span class="font-semibold text-slate-600">5</span> of
+                            <span class="font-semibold text-slate-600">24</span> plants
+                        </p>
+
+                        <div class="flex items-center gap-2">
+                            <button type="button" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-400">
+                                Previous
+                            </button>
+                            <button type="button" class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-700 text-xs font-bold text-white">
+                                1
+                            </button>
+                            <button type="button" class="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-100">
+                                2
+                            </button>
+                            <button type="button" class="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-100">
+                                3
+                            </button>
+                            <button type="button" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Add plant form -->
+                <section id="add-plant" class="rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/[0.02]">
+
+                    <div class="border-b border-slate-100 p-5 sm:px-6">
+                        <h2 class="font-['Manrope'] text-xl font-bold text-slate-900">
+                            Add a new plant
+                        </h2>
+                        <p class="mt-1 text-sm text-slate-400">
+                            Enter the plant details to add it to your inventory.
+                        </p>
+                    </div>
+
+                    <form class="space-y-5 p-5 sm:p-6">
+
+                        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+                            <!-- Plant name -->
+                            <div>
+                                <label for="plant-name" class="mb-2 block text-sm font-semibold text-slate-700">
+                                    Plant name <span class="text-rose-500">*</span>
+                                </label>
+                                <input
+                                    id="plant-name"
+                                    name="plantName"
+                                    type="text"
+                                    placeholder="e.g. Monstera Deliciosa"
+                                    required
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
+                                >
+                            </div>
+
+                            <!-- Scientific name -->
+                            <div>
+                                <label for="scientific-name" class="mb-2 block text-sm font-semibold text-slate-700">
+                                    Scientific name
+                                </label>
+                                <input
+                                    id="scientific-name"
+                                    name="scientificName"
+                                    type="text"
+                                    placeholder="e.g. Monstera deliciosa"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
+                                >
+                            </div>
+
+                            <!-- Category -->
+                            <div>
+                                <label for="plant-category" class="mb-2 block text-sm font-semibold text-slate-700">
+                                    Category <span class="text-rose-500">*</span>
+                                </label>
+                                <select
+                                    id="plant-category"
+                                    name="category"
+                                    required
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
+                                >
+                                    <option value="">Select category</option>
+                                    <option value="indoor">Indoor</option>
+                                    <option value="outdoor">Outdoor</option>
+                                    <option value="succulent">Succulent</option>
+                                    <option value="flower">Flower</option>
+                                </select>
+                            </div>
+
+                            <!-- Exposure -->
+                            <div>
+                                <label for="plant-exposure" class="mb-2 block text-sm font-semibold text-slate-700">
+                                    Sun exposure <span class="text-rose-500">*</span>
+                                </label>
+                                <select
+                                    id="plant-exposure"
+                                    name="exposure"
+                                    required
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
+                                >
+                                    <option value="">Select exposure</option>
+                                    <option value="full-sun">Full sun</option>
+                                    <option value="partial-shade">Partial shade</option>
+                                    <option value="indirect-light">Indirect light</option>
+                                    <option value="shade">Shade</option>
+                                </select>
+                            </div>
+
+                            <!-- Quantity -->
+                            <div>
+                                <label for="plant-quantity" class="mb-2 block text-sm font-semibold text-slate-700">
+                                    Quantity <span class="text-rose-500">*</span>
+                                </label>
+                                <input
+                                    id="plant-quantity"
+                                    name="quantity"
+                                    type="number"
+                                    min="0"
+                                    placeholder="e.g. 25"
+                                    required
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
+                                >
+                            </div>
+
+                            <!-- Price -->
+                            <div>
+                                <label for="plant-price" class="mb-2 block text-sm font-semibold text-slate-700">
+                                    Unit price (DH) <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="flex overflow-hidden rounded-xl border border-slate-200 transition focus-within:border-emerald-600 focus-within:ring-4 focus-within:ring-emerald-600/10">
+                                    <input
+                                        id="plant-price"
+                                        name="unitPrice"
+                                        type="number"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="e.g. 45.00"
+                                        required
+                                        class="w-full bg-white px-4 py-3 text-sm outline-none placeholder:text-slate-400"
+                                    >
+                                    <span class="flex items-center border-l border-slate-200 bg-slate-50 px-4 text-sm font-medium text-slate-500">
+                                        DH
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form actions -->
+                        <div class="flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-5 sm:flex-row">
+                            <button
+                                type="reset"
+                                class="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                            >
+                                Reset form
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
+                            >
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14"/>
+                                </svg>
+                                Save plant
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Footer -->
+                <footer class="flex flex-col justify-between gap-2 pb-4 text-xs text-slate-400 sm:flex-row sm:items-center">
+                    <p>© 2026 FloraDesk. Nursery management made simple.</p>
+                    <p>Designed with care <span class="text-emerald-700">🌱</span></p>
+                </footer>
+
+            </div>
+        </main>
+      
+    </div>
+</body>
+<script type="module" src="./src/main.js"></script>
+</html>
+
