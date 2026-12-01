@@ -1,32 +1,39 @@
-function renderPlants(arr,forme='board'){
-    const canPlant=document.querySelector("#")
-    canPlant.innerHTML=""
+export function renderPlants(arr,forme='table'){
+    const canPlant=document.querySelector("#plant-Container")
+    const tableBody=document.querySelector("#table-body")
+    if(forme==='table'){
+        tableBody.innerHTML=""
+    }
+    if(forme==='grid'|| forme==='list'){
+        canPlant.innerHTML=""
+    }
+    
     arr.forEach(elem => {
-        if (forme='board'){
+        if (forme==='table'){
         const plant=document.createElement("tr")
         plant.className='transition hover:bg-slate-50/70'
         plant.dataset.id= `${elem.id}`
         plant.innerHTML=`<td class="px-6 py-4">
                                         <div class="flex items-center gap-3">
-                                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-2xl">
-                                                ${elem.id} img
+                                            <div class="flex h-11 w-14 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-2xl">
+                                               <img class="w-full h-full rounded-xl" src=" ${elem.image}" alt="">
                                             </div>
                                             <div>
-                                                <p class="text-sm font-semibold text-slate-800">${elem.id} nom</p>
-                                                <p class="mt-0.5 text-xs text-slate-400">${elem.id} id</p>
+                                                <p class="text-sm font-semibold text-slate-800">${elem.name}</p>
+                                                <p class="mt-0.5 text-xs text-slate-400">${elem.id}</p>
                                             </div>
                                         </div>
                                     </td>
                                     <td class="px-4 py-4">
-                                        <span class="rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-medium text-blue-700">${elem.id} category</span>
+                                        <span class="rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-medium text-blue-700">${elem.category}</span>
                                     </td>
-                                    <td class="px-4 py-4 text-sm text-slate-500">${elem.id} exposition</td>
-                                    <td class="px-4 py-4 text-sm font-semibold text-slate-800">${elem.id}quantity</td>
-                                    <td class="px-4 py-4 text-sm text-slate-600">${elem.id}prix</td>
+                                    <td class="px-4 py-4 text-sm text-slate-500">${elem.exposition}</td>
+                                    <td class="px-4 py-4 text-sm font-semibold text-slate-800">${elem.quantity}</td>
+                                    <td class="px-4 py-4 text-sm text-slate-600">${elem.price}</td>
                                     <td class="px-4 py-4">
                                         <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-700">
                                             <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                                            ${elem.id} stock
+                                            
                                         </span>
                                     </td>
                                     <td class="px-6 py-4 text-right">
@@ -40,6 +47,294 @@ function renderPlants(arr,forme='board'){
                                     </td>`
 
 
+        tableBody.append(plant) 
+        }  
+        else if (forme==='list'){
+        const plant=document.createElement("article")
+        plant.className='group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg'
+        plant.dataset.id= `${elem.id}`
+        plant.innerHTML=`
+  <!-- Image + Category -->
+  <div class="relative h-48 overflow-hidden bg-gray-100">
+    <img
+      src="${elem.image}"
+      alt="${elem.name}"
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+
+    <!-- Category -->
+    <span
+      class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-sm backdrop-blur"
+    >
+      ${elem.category}
+    </span>
+
+    <!-- Stock status -->
+    <span
+      class="absolute right-4 top-4 rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700"
+    >
+      Low stock
+    </span>
+  </div>
+
+  <!-- Card Content -->
+  <div class="p-5">
+
+    <!-- Plant name -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-gray-900">
+        ${elem.name}
+      </h3>
+
+      <p class="mt-1 text-sm text-gray-500">
+        ${elem.scientificName}
+      </p>
+    </div>
+
+    <!-- Unit + Price -->
+    <div class="grid grid-cols-2 gap-3 border-y border-gray-100 py-4">
+
+      <div>
+        <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
+          Unit
+        </p>
+
+        <p class="mt-1 font-semibold text-gray-800">
+          ${elem.scientificName}
+        </p>
+      </div>
+
+      <div>
+        <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
+          Price
+        </p>
+
+        <p class="mt-1 text-lg font-bold text-emerald-700">
+          ${elem.price}
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Plant information -->
+    <div class="space-y-3 py-4">
+
+      <!-- Exposure -->
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              stroke-linecap="round"
+              d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <p class="text-xs text-gray-400">Exposure</p>
+          <p class="text-sm font-medium text-gray-700">
+            ${elem.exposition}
+          </p>
+        </div>
+      </div>
+
+      <!-- Hydration -->
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3s-7 7.2-7 12a7 7 0 0 0 14 0c0-4.8-7-12-7-12z"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <p class="text-xs text-gray-400">Hydration</p>
+          <p class="text-sm font-medium text-gray-700">
+            Moderate
+          </p>
+        </div>
+      </div>
+
+      <!-- Daily water -->
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-50 text-cyan-600">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M7 3h10l1 18H6L7 3z"
+            />
+            <path
+              stroke-linecap="round"
+              d="M8 8h8"
+            />
+          </svg>
+        </div>
+
+        <div>
+          <p class="text-xs text-gray-400">Daily water</p>
+          <p class="text-sm font-medium text-gray-700">
+            250 ml / day
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Stock quantity -->
+    <div class="mb-4 rounded-xl bg-gray-50 p-3">
+      <div class="flex items-center justify-between">
+        <span class="text-sm text-gray-500">
+          Available stock
+        </span>
+
+        <span class="text-sm font-bold text-red-600">
+          4 plants
+        </span>
+      </div>
+
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-gray-200">
+        <div class="h-full w-[20%] rounded-full bg-red-500"></div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex gap-2">
+
+      <button
+        type="button"
+        class="flex-1 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+      >
+        Edit plant
+      </button>
+
+      <button
+        type="button"
+        aria-label="Delete Monstera Deliciosa"
+        class="rounded-xl border border-gray-200 px-3 py-2.5 text-gray-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"
+          />
+        </svg>
+      </button>
+
+    </div>
+
+  </div>
+`
+
+
+        canPlant.append(plant) 
+        }   
+    else if (forme==='grid'){
+        const plant=document.createElement("article")
+        plant.className='overflow-hidden rounded-2xl border border-[#E5EAE2] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md'
+        plant.dataset.id= `${elem.id}`
+        plant.innerHTML=`
+    <div class="relative h-48 bg-[#F0F4EC]">
+        <img
+            src="${elem.image}"
+            alt="${elem.name}"
+            class="h-full w-full object-cover"
+        >
+
+        <!-- Critical stock badge -->
+        <span class="absolute right-3 top-3 rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+            Critical Stock
+        </span>
+    </div>
+
+    <!-- Plant information -->
+    <div class="space-y-3 p-5">
+
+        <div>
+            <h3 class="text-lg font-bold text-[#263B2D]">
+                ${elem.name}
+            </h3>
+
+            <p class="text-sm italic text-gray-500">
+                ${elem.scientificName}
+            </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+            <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-800">
+                ${elem.category}
+            </span>
+
+            <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-medium text-yellow-800">
+                ${elem.exposition}
+            </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 border-t border-[#E5EAE2] pt-3">
+
+            <div>
+                <p class="text-xs text-gray-500">Quantity</p>
+                <p class="font-semibold text-[#263B2D]">${elem.quantity} units</p>
+            </div>
+
+            <div>
+                <p class="text-xs text-gray-500">Unit price</p>
+                <p class="font-semibold text-[#263B2D]">${elem.price} DH</p>
+            </div>
+
+        </div>
+
+        <div class="flex gap-2 pt-2">
+            <button
+                type="button"
+                class="flex-1 rounded-lg bg-[#EAF0E6] px-3 py-2 text-sm font-semibold text-[#263B2D] hover:bg-[#DCE7D5]"
+            >
+                Edit
+            </button>
+
+            <button
+                type="button"
+                class="flex-1 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-100"
+            >
+                Delete
+            </button>
+        </div>
+    </div>
+
+`
         canPlant.append(plant) 
         }                      
     });

@@ -1,15 +1,17 @@
 const url='http://localhost:3000/plants'
-async function fetchData() {
+export async function fetchData() {
     const res= await fetch("../plants.json")
     if(!res.ok){
      throw new Error(`Response Status: ${res.status}`)
     }
-    return await res.json()
+    const data=await res.json()
+    return data.plants
 }
-async function fetchDataApi() {
+export async function fetchDataApi() {
     const res= await fetch(url)
     if(!res.ok){
      throw new Error(`Response Status: ${res.status}`)
     }
-    return await res.json()
+    const data=await res.json()
+    return data.plants
 }
