@@ -29,6 +29,11 @@ export function ajoutePlant(task='ajoute', objet=null){
         showError(plantName, "Nom is Not Valid")
         return
     }
+    if(!regexNom.test(plantName.value)){
+        showError(plantName, "Nom is Not Valid")
+        return
+    }
+   
     if(!regexNom.test(scientificName.value)){
         isValid=false
         showError(scientificName, "Nom is Not Valid")

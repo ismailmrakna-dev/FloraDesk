@@ -28,8 +28,9 @@ export async function weatherVille(ville) {
    try{
     const {latitude,long, name}=await getCordonneVille(ville)
     const weather=await getWeatherVille(latitude,long)
-    saveVille(ville,weather)
-    console.log(name, weather)
+    weather.location=ville
+    saveVille(weather)
+    return weather
     
    }catch(error){
     console.log(error.message)

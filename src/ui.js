@@ -365,3 +365,27 @@ export function gestionEtat(cantainer, message, type="empty"){
     cantainer.innerHTML=""
     cantainer.append(msg)
 }
+// render statistics
+export function renderStats(stats){
+   const references=document.querySelector("#stats-references")
+   const quantity=document.querySelector("#stats-quantity")
+   const chiffres=document.querySelector("#stats-chiffres")
+   const newPlants=document.querySelector("#stats-new")
+   references.textContent=stats.references
+   quantity.textContent=stats.quantityTotal
+   chiffres.textContent=stats.chiffres
+   newPlants.textContent=`+${Math.floor(stats.references*0.1)} new`
+}
+
+export function renderWeather(weather){
+  const {time, interval, temperature_2m, precipitation, wind_speed_10m} = weather;
+    document.querySelector("#weather-location").textContent = weather.location+", Morocco";
+    // document.querySelector("#weather-description").textContent = weather.description;
+    document.querySelector("#weather-overview").textContent = time;
+    document.querySelector("#weather-temperature").textContent = `${temperature_2m}°`;
+    document.querySelector("#weather-state").textContent = `${precipitation > 50 ? "Rainy" : "Sunny"}`;
+    document.querySelector("#weather-humidity").textContent = `${precipitation}%`;
+    document.querySelector("#weather-wind").textContent = `${wind_speed_10m} km/h`;
+    document.querySelector("#weather-rain").textContent = `${precipitation}%`;
+    // document.querySelector("#weather-note").textContent = weather.note;
+}

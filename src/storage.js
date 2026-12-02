@@ -10,4 +10,7 @@ export function saveVille(ville,weather){
 export function loadVille(){
     return JSON.parse(localStorage.getItem("ville-weather"))||{}
 }
-    
+export function clearData(){
+    localStorage.removeItem("plant-Dt")
+    localStorage.removeItem("ville-weather")
+}
