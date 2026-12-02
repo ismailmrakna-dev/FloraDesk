@@ -1,6 +1,11 @@
 import { fetchData } from "./api.js"
+import { loadData } from "./storage.js"
 import { renderPlants } from "./ui.js"
-const data=await fetchData()
-
+import { weatherVille } from "./weather.js"
+let data=loadData()
+if(data.length===0){
+   data=await fetchData()
+}
+await weatherVille("safi")
 console.log(data)
 renderPlants(data)
