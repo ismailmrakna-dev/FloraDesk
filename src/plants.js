@@ -61,7 +61,7 @@ function ajoutePlant(task='ajoute', objet=null){
     }
     if(isValid & task==="ajoute"){
     const obj={
-      id: `p_${Date.now().slice(0,10)}`,
+      id: `p_${Date.now().toString().slice(0,10)}`,
       name: plantName.value,
       scientificName: scientificName.value,
       category: category.value,
