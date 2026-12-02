@@ -339,3 +339,29 @@ export function renderPlants(arr,forme='table'){
         }                      
     });
 }
+
+export function gestionEtat(cantainer, message, type="empty"){
+    const styles = {
+        empty: "bg-gray-50 text-gray-600 border-gray-200",
+        error: "bg-red-50 text-red-700 border-red-200",
+        loading: "bg-blue-50 text-blue-700 border-blue-200",
+        noResults: "bg-amber-50 text-amber-700 border-amber-200",
+        success: "bg-emerald-50 text-emerald-700 border-emerald-200"
+    };
+    const msg=document.createElement("p")
+    msg.className=`
+        w-full
+        rounded-xl
+        border
+        px-6
+        py-8
+        text-center
+        text-sm
+        font-medium
+        sm:text-base
+        ${styles[type] || styles.empty}
+    `
+    msg.textContent=message
+    cantainer.innerHTML=""
+    cantainer.append(msg)
+}
