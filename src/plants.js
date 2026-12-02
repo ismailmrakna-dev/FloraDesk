@@ -6,6 +6,7 @@ function ajoutePlant(task='ajoute', objet=null){
      console.log(form.elements)
      titleForm.textContent='Add a new plant'
      form.addEventListener("submit",(event) => {
+     event.preventDefault()   
      const {
       plantName,
       scientificName,
@@ -104,9 +105,9 @@ function fillForm(form,plant){
    form.elements.quantityPlant.value = plant.quantity
    form.elements.pricePlant.value = plant.price
 }
-function planStats(liste){
-    let totChiffres=liste.reduce((somme,plant)=>somme+(plant.quantity* plant.price),somme=0)
-    let total=liste.reduce((somme,plant)=>somme+plant.quantity,somme=0)
+export function planStats(liste){
+    let totChiffres=liste.reduce((somme,plant)=>somme+(plant.quantity* plant.price),0)
+    let total=liste.reduce((somme,plant)=>somme+plant.quantity,0)
     let typesInIven=liste.filter(plant=>plant.quantity > 0).length
     return {
         references:typesInIven,

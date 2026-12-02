@@ -1,8 +1,8 @@
-import { saveVille } from "./storage";
+import { saveVille } from "./storage.js";
 export async function getCordonneVille(ville) {
     const url= `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr&format=json`;
     const res=await fetch(url)
-    if(res.ok){
+    if(!res.ok){
         throw new Error(`Response Status: ${res.status}`)
     }
     const data= await res.json()
@@ -18,7 +18,7 @@ export async function getCordonneVille(ville) {
 export async function getWeatherVille(latitude, long) {
     const url= `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${long}&current=temperature_2m,precipitation,wind_speed_10m&timezone=auto`
     const res=await fetch(url)
-    if(res.ok){
+    if(!res.ok){
         throw new Error(`Response Status: ${res.status}`)
     }
     const data= await res.json()
