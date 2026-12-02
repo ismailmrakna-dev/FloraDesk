@@ -1,9 +1,9 @@
 
 
-function ajoutePlant(task='ajoute', objet=null){
+export function ajoutePlant(task='ajoute', objet=null){
      const form=document.querySelector("#add-plant form")
      const titleForm=document.querySelector("#head-form")
-     console.log(form.elements)
+     
      titleForm.textContent='Add a new plant'
      form.addEventListener("submit",(event) => {
      event.preventDefault()   
@@ -16,6 +16,7 @@ function ajoutePlant(task='ajoute', objet=null){
       plantImg,
       unitPrice
     } = form.elements;
+
     let isValid=true
     if(task==='modify'){
         titleForm.textContent='Edit a plant'
