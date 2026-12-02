@@ -433,6 +433,7 @@
                         </div>
 
                         <a href="#add-plant"
+                         id="add-plant-button"
                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M12 5v14M5 12h14"/>
@@ -1015,7 +1016,7 @@
 
                             <!-- Plant name -->
                             <div>
-                                <p class=".error-message"></p>
+                                <p class="error-message"></p>
                                 <label for="plant-name" class="mb-2 block text-sm font-semibold text-slate-700">
                                     Plant name <span class="text-rose-500">*</span>
                                 </label>
@@ -1024,14 +1025,14 @@
                                     name="plantName"
                                     type="text"
                                     placeholder="e.g. Monstera Deliciosa"
-                                    required
+                                    
                                     class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
                                 >
                             </div>
 
                             <!-- Scientific name -->
                             <div>
-                                <p class=".error-message"></p>
+                                <p class="error-message"></p>
                                 <label for="scientific-name" class="mb-2 block text-sm font-semibold text-slate-700">
                                     Scientific name
                                 </label>
@@ -1045,9 +1046,9 @@
                             </div>
                             <!-- image-->
                              <div>
-                                <p class=".error-message"></p>
+                                <p class="error-message"></p>
                                 <label for="img-plant" class="mb-2 block text-sm font-semibold text-slate-700">
-                                    Scientific name
+                                    Image URL
                                 </label>
                                 <input
                                     id="img-plant"
@@ -1060,14 +1061,14 @@
 
                             <!-- Category -->
                             <div>
-                                <p class=".error-message"></p>
+                                <p class="error-message"></p>
                                 <label for="plant-category" class="mb-2 block text-sm font-semibold text-slate-700">
                                     Category <span class="text-rose-500">*</span>
                                 </label>
                                 <select
                                     id="plant-category"
                                     name="category"
-                                    required
+                                   
                                     class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
                                 >
                                     <option value="">Select category</option>
@@ -1080,14 +1081,14 @@
 
                             <!-- Exposure -->
                             <div>
-                                <p class=".error-message"></p>
+                                <p class="error-message"></p>
                                 <label for="plant-exposure" class="mb-2 block text-sm font-semibold text-slate-700">
                                     Sun exposure <span class="text-rose-500">*</span>
                                 </label>
                                 <select
                                     id="plant-exposure"
                                     name="exposure"
-                                    required
+                    
                                     class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
                                 >
                                     <option value="">Select exposure</option>
@@ -1100,7 +1101,7 @@
 
                             <!-- Quantity -->
                             <div>
-                                <p class=".error-message"></p>
+                                <p class="error-message"></p>
                                 <label for="plant-quantity" class="mb-2 block text-sm font-semibold text-slate-700">
                                     Quantity <span class="text-rose-500">*</span>
                                 </label>
@@ -1110,7 +1111,7 @@
                                     type="number"
                                     min="0"
                                     placeholder="e.g. 25"
-                                    required
+                                    
                                     class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
                                 >
                                 
@@ -1118,7 +1119,7 @@
 
                             <!-- Price -->
                             <div>
-                                <p class=".error-message"></p>
+                                <p class="error-message"></p>
                                 <label for="plant-price" class="mb-2 block text-sm font-semibold text-slate-700">
                                     Unit price (DH) <span class="text-rose-500">*</span>
                                 </label>
@@ -1130,7 +1131,7 @@
                                         min="0"
                                         step="0.01"
                                         placeholder="e.g. 45.00"
-                                        required
+                                        
                                         class="w-full bg-white px-4 py-3 text-sm outline-none placeholder:text-slate-400"
                                     >
                                     <span class="flex items-center border-l border-slate-200 bg-slate-50 px-4 text-sm font-medium text-slate-500">

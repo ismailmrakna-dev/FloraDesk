@@ -3,13 +3,19 @@ import { loadData } from "./storage.js"
 import { renderPlants , renderStats, renderWeather} from "./ui.js"
 import { weatherVille } from "./weather.js"
 import { planStats, ajoutePlant } from "./plants.js"
+
+
+
+
 let data=loadData()
 if(data.length===0){
+   console.log(data)
    data=await fetchData()
 }
+// data, "modify", data[10]
+ ajoutePlant(data)
 
-// ajoutePlant()
-let weatherData=await weatherVille("casablanca")
+let weatherData=await weatherVille("rabat")
 console.log(weatherData)
 // console.log(data)
 // renderPlants(data)

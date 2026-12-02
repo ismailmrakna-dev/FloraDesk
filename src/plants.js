@@ -1,141 +1,179 @@
 
 
-export function ajoutePlant(task='ajoute', objet=null){
-     const form=document.querySelector("#add-plant form")
-     const titleForm=document.querySelector("#head-form")
-     
-     titleForm.textContent='Add a new plant'
-     form.addEventListener("submit",(event) => {
-     event.preventDefault()   
-     const {
-      plantName,
-      scientificName,
-      category,
-      exposure,
-      quantity,
-      plantImg,
-      unitPrice
-    } = form.elements;
+export function ajoutePlant(arr, task = 'ajoute', objet = null) {
+    const form = document.querySelector("#add-plant form")
+    const titleForm = document.querySelector("#head-form")
+    const {
+            plantName,
+            scientificName,
+            category,
+            exposure,
+            quantity,
+            plantImg,
+            unitPrice
+        } = form.elements;
 
-    let isValid=true
-    if(task==='modify'){
-        titleForm.textContent='Edit a plant'
-        fillForm(form,objet)
-    }
-    const regexNom=/^[a-zA-ZÀ-ÿ]{2,}$/
-    const regexNum=/^[0-9]\d{1,}$/
-    const regexImg=/^https?:\/\/.+\.(png|jpg|jpeg|webp|gif)$/i
-    if(!regexNom.test(plantName.value)){
-        showError(plantName, "Nom is Not Valid")
-        return
-    }
-    if(!regexNom.test(plantName.value)){
-        showError(plantName, "Nom is Not Valid")
-        return
-    }
-   
-    if(!regexNom.test(scientificName.value)){
-        isValid=false
-        showError(scientificName, "Nom is Not Valid")
-        return
-    }
-    if(category.value===""){
-        isValid=false
-        showError(category, "Select One Category")
-        return
-    }
-    if(exposure.value===""){
-        isValid=false
-        showError(exposure, "Select One Exposure")
-        return
-    }
-    
-    if(!regexNum.test(quantity.value)){
-        isValid=false
-        showError(quantity, "Enter a Number Valid")
-        return
-    }
-    if(!regexNum.test(unitPrice.value)){
-        isValid=false
-        showError(unitPrice, "Enter a Number Valid")
-        return
-    }
-    if(!regexImg.test(plantImg.value)){
-        isValid=false
-        showError(plantImg, "Enter a Link Valid(https:// ref:jpg/jpeg/png...")
-        return
-    }
-    if(isValid & task==="ajoute"){
-    const obj={
-      id: `p_${Date.now().toString().slice(0,10)}`,
-      name: plantName.value,
-      scientificName: scientificName.value,
-      category: category.value,
-      exposition: exposure.value,
-      watering: "Faible",
-      quantity: Number(quantity.value),
-      price: Number(unitPrice.value),
-      image: plantImg.value
-    }
-       alert("Créature ajoutée avec succès !");
-       clearError()
-       form.reset () 
-    }
-    else if(isValid & task==="modify"){
-    objet={
-      id: objet.id,
-      name: plantName.value,
-      scientificName: scientificName.value,
-      category: category.value,
-      exposition: exposure.value,
-      watering: "Faible",
-      quantity: Number(quantity.value),
-      price: Number(unitPrice.value),
-      image: plantImg.value
-    }
-        alert("Plante Modifier avec succès !");
+    titleForm.textContent = 'Add a new plant'
+    if (task === 'modify') {
+            titleForm.textContent = 'Edit a plant'
+            fillForm(form, objet)
+        }
+    form.addEventListener("submit", (event) => {
+        event.preventDefault()
         clearError()
-        form.reset ()
-    }
+        
 
-})
+        let isValid = true
+        const regexNom = /^[a-zA-ZÀ-ÿ]{2,}$/
+        const regexNum = /^[0-9]\d{1,}$/
+        const regexImg = /^https?:\/\/.+\.(png|jpg|jpeg|webp|gif)$/i
+        // plantName validation
+        if (task === 'modify' && plantName.value !== objet.name && seacrhPlantNom(arr, plantName.value)) {
+            if (seacrhPlantNom(arr, plantName.value)) {
+                showError(plantName, "Name is Already Exist")
+                isValid = false
+                
+            }
+        }
+        if (task === 'ajoute' && seacrhPlantNom(arr, plantName.value)) {
+            isValid = false
+            showError(plantName, "Name is already exist")
+            
+        }
+        if (!regexNom.test(plantName.value)) {
+            isValid = false
+            showError( plantName , "Name plant is Not Valid")
+           
+        }
+       
+        console.log(scientificName.value)
+        console.log(seacrhPlantScientificNom(arr, scientificName.value))
+       // scientificName validation
+        if (!regexNom.test(scientificName.value )) {
+            isValid = false
+            showError(scientificName, "Scientific Name is Not Valid")
+            
+        }
+        if (task === 'modify' && scientificName.value !== objet.scientificName && seacrhPlantScientificNom(arr, scientificName.value)) {
+                showError(scientificName, "Scientific Name is Already Exist")
+                isValid = false
+                
+        }
+        if (task === 'ajoute' && seacrhPlantScientificNom(arr, scientificName.value)) {
+            isValid = false
+            showError(scientificName, "Scientific Name is already exist")
+            
+        }
+        // category and exposure validation
+        if (category.value === "") {
+            isValid = false
+            showError(category, "Select One Category")
+            
+        }
+        if (exposure.value === "") {
+            isValid = false
+            showError(exposure, "Select One Exposure")
+           
+        }
+
+        if (!regexNum.test(quantity.value)) {
+            isValid = false
+            showError(quantity, "Enter a Number Valid")
+            
+        }
+        if (!regexNum.test(unitPrice.value)) {
+            isValid = false
+            // showError(unitPrice, "Enter a Number Valid")
+            
+        }
+        if (!regexImg.test(plantImg.value)) {
+            showError(plantImg, "Enter a Link Valid(https:// ref:jpg/jpeg/png...")
+            
+        }
+        if (isValid && task === "ajoute") {
+            const obj = {
+                id: `p_${Date.now().toString().slice(0, 10)}`,
+                name: plantName.value,
+                scientificName: scientificName.value,
+                category: category.value,
+                exposition: exposure.value,
+                watering: "Faible",
+                quantity: Number(quantity.value),
+                price: Number(unitPrice.value),
+                image: plantImg.value
+            }
+            arr.push(obj)
+            alert("Créature ajoutée avec succès !");
+            console.log(arr)
+            renderPlants(arr)
+            clearError()
+            form.reset()
+        }
+        else if (isValid && task === "modify") {
+            objet = {
+                id: objet.id,
+                name: plantName.value,
+                scientificName: scientificName.value,
+                category: category.value,
+                exposition: exposure.value,
+                watering: "Faible",
+                quantity: Number(quantity.value),
+                price: Number(unitPrice.value),
+                image: plantImg.value
+            }
+            const index = arr.findIndex(pl => pl.id === objet.id)
+            arr[index] = objet
+            alert("Plante Modifier avec succès !");
+            console.log(arr[index])
+            renderPlants(arr)
+            clearError()
+            form.reset()
+        }
+    })
 }
 
-function fillForm(form,plant){
-   
-   form.elements.namePlant.value = plant.name
-   form.elements.nameSciPlant.value = plant.scientificName
-   form.elements.categoryPlant.value = plant.category
-   form.elements.expositionPlant.value = plant.exposition
-   form.elements.imgPlant.value = plant.image
-   form.elements.quantityPlant.value = plant.quantity
-   form.elements.pricePlant.value = plant.price
+function fillForm(form, plant) {
+
+    form.elements.plantName.value = plant.name
+    form.elements.scientificName.value = plant.scientificName
+    form.elements.category.value = plant.category
+    form.elements.exposure.value = plant.exposition
+    form.elements.plantImg.value = plant.image
+    form.elements.quantity.value = plant.quantity
+    form.elements.unitPrice.value = plant.price
 }
-export function planStats(liste){
-    let totChiffres=liste.reduce((somme,plant)=>somme+(plant.quantity* plant.price),0)
-    let total=liste.reduce((somme,plant)=>somme+plant.quantity,0)
-    let typesInIven=liste.filter(plant=>plant.quantity > 0).length
+export function planStats(liste) {
+    let totChiffres = liste.reduce((somme, plant) => somme + (plant.quantity * plant.price), 0)
+    let total = liste.reduce((somme, plant) => somme + plant.quantity, 0)
+    let typesInIven = liste.filter(plant => plant.quantity > 0).length
     return {
-        references:typesInIven,
+        references: typesInIven,
         quantityTotal: total,
-        chiffres:totChiffres
+        chiffres: totChiffres
     }
 
+}
+function seacrhPlantNom(data, searchValue) {
+    return data.some(plant => plant.name.toLowerCase() === searchValue.trim().toLowerCase())
+}
+function seacrhPlantScientificNom(data, searchValue) {
+    return data.some(plant => plant.scientificName.toLowerCase() === searchValue.trim().toLowerCase())
 }
 function showError(input, message) {
-  const errorSpan = input.parentElement.querySelector(".error-message");
-  errorSpan.textContent = message;
-  errorSpan.style.color = "#ff4d4d";
+    const errorSpan = input.parentElement.querySelector(".error-message");
+    console.log(errorSpan)
+    errorSpan.textContent = `${message}`;
+    errorSpan.style.color = "#ff4d4d";
 }
 
 function clearError() {
-  document.querySelectorAll(".error-message").forEach(span => {
-    span.textContent = "";
-  });
+    document.querySelectorAll(".error-message").forEach(span => {
+        span.textContent = "";
+    });
 }
 function deletePlant(arr, plantId) {
-  const index=arr.findIndex(pl=>pl.id===plantId)
-  if(confirm( `Voulez vous de supprimer cette plante " ${arr[index].name} "` )){
-      arr.splice(index,1)
-  }
+    const index = arr.findIndex(pl => pl.id === plantId)
+    if (confirm(`Voulez vous de supprimer cette plante " ${arr[index].name} "`)) {
+        arr.splice(index, 1)
+    }
 }
