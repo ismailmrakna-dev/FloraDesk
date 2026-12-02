@@ -1,8 +1,9 @@
-import { validation } from "winjs"
+
 
 function ajoutePlant(task='ajoute', objet=null){
      const form=document.querySelector("#add-plant form")
      const titleForm=document.querySelector("#head-form")
+     console.log(form.elements)
      titleForm.textContent='Add a new plant'
      form.addEventListener("submit",(event) => {
      const {
@@ -94,6 +95,7 @@ function ajoutePlant(task='ajoute', objet=null){
 }
 
 function fillForm(form,plant){
+   
    form.elements.namePlant.value = plant.name
    form.elements.nameSciPlant.value = plant.scientificName
    form.elements.categoryPlant.value = plant.category
@@ -103,9 +105,9 @@ function fillForm(form,plant){
    form.elements.pricePlant.value = plant.price
 }
 function planStats(liste){
-    let totChiffres=liste.reduce()
-    let total=liste.reduce()
-    let typesInIven=liste.reduce()
+    let totChiffres=liste.reduce((somme,plant)=>somme+(plant.quantity* plant.price),somme=0)
+    let total=liste.reduce((somme,plant)=>somme+plant.quantity,somme=0)
+    let typesInIven=liste.filter(plant=>plant.quantity > 0).length
     return {
         references:typesInIven,
         quantityTotal: total,
@@ -123,4 +125,10 @@ function clearError() {
   document.querySelectorAll(".error-message").forEach(span => {
     span.textContent = "";
   });
+}
+function deletePlant(arr, plantId) {
+  const index=arr.findIndex(pl=>pl.id===plantId)
+  if(confirm( `Voulez vous de supprimer cette plante " ${arr[index].name} "` )){
+      arr.splice(index,1)
+  }
 }
