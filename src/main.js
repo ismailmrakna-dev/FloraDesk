@@ -5,7 +5,7 @@ import { weatherVille } from "./weather.js"
 import { planStats, ajoutePlant, deletePlant} from "./plants.js"
 
 const plantsContainer = document.querySelector("#plant-Container")
-const seaechInput = document.querySelector("#plant-search")
+const searchInput = document.querySelector("#plant-search")
 const categorySelect = document.querySelector("#category-filter")
 const stockSelect = document.querySelector("#stock-filter")
 const sortSelect = document.querySelector("#sort-filter")
@@ -61,4 +61,25 @@ plantsContainer.addEventListener("click", (event) => {
         console.log("Delete plant:", id);
     }
      
+});
+/// filters search and sort events
+searchInput.addEventListener("input", (event) => {
+    state.searchvalue = event.target.value;
+    renderPlants(data, state);
+});
+categorySelect.addEventListener("change", (event) => {
+    state.category = event.target.value;
+    renderPlants(data, state);
+});
+stockSelect.addEventListener("change", (event) => {
+    state.stock = event.target.value;
+    renderPlants(data, state);
+});
+sortSelect.addEventListener("change", (event) => {
+    state.sort = event.target.value;
+    renderPlants(data, state);
+});
+orderSelect.addEventListener("change", (event) => {
+    state.order = event.target.value;
+    renderPlants(data, state);
 });
