@@ -463,29 +463,45 @@
                             <label for="category-filter" class="sr-only">Filter by category</label>
                             <select id="category-filter"
                                     class="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-emerald-600">
-                                <option>All categories</option>
-                                <option>Indoor</option>
-                                <option>Outdoor</option>
-                                <option>Succulent</option>
+                                <option value="">All categories</option>
+                                <option value="indoor">Indoor</option>
+                                <option value="outdoor">Outdoor</option>
+                                <option value="succulent">Succulent</option>
                             </select>
 
                             <label for="stock-filter" class="sr-only">Filter by stock status</label>
                             <select id="stock-filter"
                                     class="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-emerald-600">
-                                <option>All stock</option>
-                                <option>In stock</option>
-                                <option>Low stock</option>
-                                <option>Critical stock</option>
+                                <option value="">All stock</option>
+                                <option value="in-stock">In stock</option>
+                                <option value="low-stock">Low stock</option>
+                                <option value="critical-stock">Critical stock</option>
                             </select>
-                            <label for="category-filter" class="sr-only">Sort by</label>
-                            <select id="category-filter"
+                            <label for="sort-filter" class="sr-only">Sort by</label>
+                            <select id="sort-filter"
                                     class="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-emerald-600">
-                                <option>All</option>
-                                <option>Name (A to Z)</option>
-                                <option>Name (Z to A)</option>
-                                <option>Prix (Croissante)</option>
-                                <option>Prix (Decroissante)</option>
-                                <option>Quantité</option>
+                                <option value="">All</option>
+                                <option value="name">Name</option>
+                                <option value="price">Prix</option>
+                                <option value="quantity">Quantité</option>
+                            </select>
+                            <label for="order-filter" class="sr-only">Order</label>
+                            <select id="order-filter"
+                                    class="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-emerald-600">
+                                <option value="">Order</option>
+                                <option value="asc">Ascending</option>
+                                <option value="desc">Descending</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div id="plant-Container" class="overflow-x-auto">
+                        <table class="w-full min-w-[850px] text-left">
+                            <thead class="bg-slate-50/80">
+                                <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+
+                                <option>Critical stock</option>
                             </select>
                         </div>
                     </div>
@@ -1054,7 +1070,7 @@
                                     id="img-plant"
                                     name="plantImg"
                                     type="text"
-                                    placeholder="e.g. Monstera deliciosa"
+                                    placeholder="e.g. https://example.com/image.jpg"
                                     class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
                                 >
                             </div>
@@ -1074,7 +1090,7 @@
                                     <option value="">Select category</option>
                                     <option value="indoor">Indoor</option>
                                     <option value="outdoor">Outdoor</option>
-                                    <option value="succulent">Succulent</option>
+                                    <option value="Aromatique">Aromatique</option>
                                     <option value="flower">Flower</option>
                                 </select>
                             </div>
@@ -1092,8 +1108,8 @@
                                     class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
                                 >
                                     <option value="">Select exposure</option>
-                                    <option value="full-sun">Full sun</option>
-                                    <option value="partial-shade">Partial shade</option>
+                                    <option value="succulente">Succulente</option>
+                                    <option value="Mi-ombre">Mi-ombre</option>
                                     <option value="indirect-light">Indirect light</option>
                                     <option value="shade">Shade</option>
                                 </select>
@@ -1123,21 +1139,19 @@
                                 <label for="plant-price" class="mb-2 block text-sm font-semibold text-slate-700">
                                     Unit price (DH) <span class="text-rose-500">*</span>
                                 </label>
-                                <div class="flex overflow-hidden rounded-xl border border-slate-200 transition focus-within:border-emerald-600 focus-within:ring-4 focus-within:ring-emerald-600/10">
-                                    <input
-                                        id="plant-price"
-                                        name="unitPrice"
-                                        type="number"
-                                        min="0"
-                                        step="0.01"
-                                        placeholder="e.g. 45.00"
-                                        
-                                        class="w-full bg-white px-4 py-3 text-sm outline-none placeholder:text-slate-400"
-                                    >
-                                    <span class="flex items-center border-l border-slate-200 bg-slate-50 px-4 text-sm font-medium text-slate-500">
-                                        DH
-                                    </span>
-                                </div>
+                                <input
+                                    id="plant-price"
+                                    name="unitPrice"
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="e.g. 45.00"
+                                    
+                                    class="w-full bg-white px-4 py-3 text-sm outline-none placeholder:text-slate-400"
+                                >
+                                <span class="flex items-center border-l border-slate-200 bg-slate-50 px-4 text-sm font-medium text-slate-500">
+                                    DH
+                                </span>       
                             </div>
                         </div>
 

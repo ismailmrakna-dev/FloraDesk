@@ -1,4 +1,4 @@
-
+import { renderPlants } from "./ui.js"
 
 export function ajoutePlant(arr, task = 'ajoute', objet = null) {
     const form = document.querySelector("#add-plant form")
@@ -14,81 +14,88 @@ export function ajoutePlant(arr, task = 'ajoute', objet = null) {
         } = form.elements;
 
     titleForm.textContent = 'Add a new plant'
-    if (task === 'modify') {
+    if (task === 'modify' && objet !== null) {
             titleForm.textContent = 'Edit a plant'
             fillForm(form, objet)
         }
     form.addEventListener("submit", (event) => {
         event.preventDefault()
         clearError()
-        
 
         let isValid = true
-        const regexNom = /^[a-zA-ZÀ-ÿ]{2,}$/
-        const regexNum = /^[0-9]\d{1,}$/
-        const regexImg = /^https?:\/\/.+\.(png|jpg|jpeg|webp|gif)$/i
+        const regexNom = /^[a-zA-ZÀ-ÿ\s'-]{2,}$/
+        const regexNum = /^[0-9]+$/
+        const regexImg = /^https?:\/\/.+$/
         // plantName validation
         if (task === 'modify' && plantName.value !== objet.name && seacrhPlantNom(arr, plantName.value)) {
             if (seacrhPlantNom(arr, plantName.value)) {
                 showError(plantName, "Name is Already Exist")
                 isValid = false
+                return
                 
             }
         }
         if (task === 'ajoute' && seacrhPlantNom(arr, plantName.value)) {
             isValid = false
             showError(plantName, "Name is already exist")
+            return
             
         }
         if (!regexNom.test(plantName.value)) {
             isValid = false
             showError( plantName , "Name plant is Not Valid")
+            return
            
         }
        
-        console.log(scientificName.value)
-        console.log(seacrhPlantScientificNom(arr, scientificName.value))
        // scientificName validation
         if (!regexNom.test(scientificName.value )) {
             isValid = false
             showError(scientificName, "Scientific Name is Not Valid")
+            return
             
         }
-        if (task === 'modify' && scientificName.value !== objet.scientificName && seacrhPlantScientificNom(arr, scientificName.value)) {
+        else if (task === 'modify' && scientificName.value !== objet.scientificName && seacrhPlantScientificNom(arr, scientificName.value)) {
                 showError(scientificName, "Scientific Name is Already Exist")
                 isValid = false
+                return
                 
         }
-        if (task === 'ajoute' && seacrhPlantScientificNom(arr, scientificName.value)) {
+        else if (task === 'ajoute' && seacrhPlantScientificNom(arr, scientificName.value)) {
             isValid = false
             showError(scientificName, "Scientific Name is already exist")
+            return
             
         }
         // category and exposure validation
         if (category.value === "") {
             isValid = false
             showError(category, "Select One Category")
+            return
             
         }
         if (exposure.value === "") {
             isValid = false
             showError(exposure, "Select One Exposure")
+            return
            
         }
 
         if (!regexNum.test(quantity.value)) {
             isValid = false
             showError(quantity, "Enter a Number Valid")
+            return
             
         }
         if (!regexNum.test(unitPrice.value)) {
             isValid = false
-            // showError(unitPrice, "Enter a Number Valid")
+            showError(unitPrice, "Enter a Number Valid")
+            return
             
         }
         if (!regexImg.test(plantImg.value)) {
-            showError(plantImg, "Enter a Link Valid(https:// ref:jpg/jpeg/png...")
-            
+            showError(plantImg, "Enter a Link Valid(https://")
+            return
         }
         if (isValid && task === "ajoute") {
             const obj = {
@@ -135,12 +142,19 @@ export function ajoutePlant(arr, task = 'ajoute', objet = null) {
 function fillForm(form, plant) {
 
     form.elements.plantName.value = plant.name
+    console.log(form.elements.plantName.value)
     form.elements.scientificName.value = plant.scientificName
-    form.elements.category.value = plant.category
-    form.elements.exposure.value = plant.exposition
+    console.log(form.elements.scientificName.value)
+    form.elements.category.value = plant.category.trim().split(" ").join("-")
+    console.log(form.elements.category.value)
+    form.elements.exposure.value = plant.exposition.trim().split(" ").join("-")
+    console.log(form.elements.exposure.value)
     form.elements.plantImg.value = plant.image
+    console.log(form.elements.plantImg.value)
     form.elements.quantity.value = plant.quantity
+    console.log(form.elements.quantity.value)
     form.elements.unitPrice.value = plant.price
+    console.log(form.elements.unitPrice.value)
 }
 export function planStats(liste) {
     let totChiffres = liste.reduce((somme, plant) => somme + (plant.quantity * plant.price), 0)
@@ -171,7 +185,7 @@ function clearError() {
         span.textContent = "";
     });
 }
-function deletePlant(arr, plantId) {
+export function deletePlant(arr, plantId) {
     const index = arr.findIndex(pl => pl.id === plantId)
     if (confirm(`Voulez vous de supprimer cette plante " ${arr[index].name} "`)) {
         arr.splice(index, 1)
