@@ -36,16 +36,22 @@ export function renderPlants(arr,forme='table'){
                                             
                                         </span>
                                     </td>
-                                    <td class="px-6 py-4 text-right">
-                                        <button type="button" aria-label="More actions for Lavender" class="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
-                                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                                                <circle cx="5" cy="12" r="1.5"/>
-                                                <circle cx="12" cy="12" r="1.5"/>
-                                                <circle cx="19" cy="12" r="1.5"/>
-                                            </svg>
-                                        </button>
-                                    </td>`
-
+                                    
+                                    `
+                                    const td = document.createElement("td")
+                                    const buttonedit = document.createElement("button")
+                                    const buttondelete = document.createElement("button")
+                                    td .className = " flex items-center gap-2 px-4 py-4"
+                                    buttonedit.className = "rounded px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-100"
+                                    buttonedit.textContent = "Edit"
+                                    buttondelete.className = "rounded px-2.5 py-1 text-xs font-medium text-red-600 hover:bg-red-100"
+                                    buttondelete.textContent = "Delete"
+                                    buttonedit.dataset.id = elem.id
+                                    buttonedit.dataset.action = "edit"
+                                    buttondelete.dataset.action = "delete"
+                                    buttondelete.dataset.id = elem.id
+                                    td.append(buttonedit, buttondelete)
+                                    plant.append(td)
 
         tableBody.append(plant) 
         }  
@@ -224,35 +230,29 @@ export function renderPlants(arr,forme='table'){
     </div>
 
     <!-- Actions -->
-    <div class="flex gap-2">
+    <div class="flex items-center justify-center gap-2">
 
-      <button
-        type="button"
-        class="flex-1 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
-      >
-        Edit plant
-      </button>
+        <button
+            type="button"
+            data-action="edit"
+            data-id="${plant.id}"
+            class="rounded-md bg-blue-50 px-3 py-1.5
+                   text-xs font-semibold text-blue-700
+                   hover:bg-blue-600 hover:text-white
+                   transition-colors">
+            Edit
+        </button>
 
-      <button
-        type="button"
-        aria-label="Delete Monstera Deliciosa"
-        class="rounded-xl border border-gray-200 px-3 py-2.5 text-gray-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="1.8"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"
-          />
-        </svg>
-      </button>
+        <button
+            type="button"
+            data-action="delete"
+            data-id="${plant.id}"
+            class="rounded-md bg-red-50 px-3 py-1.5
+                   text-xs font-semibold text-red-600
+                   hover:bg-red-600 hover:text-white
+                   transition-colors">
+            Delete
+        </button>
 
     </div>
 
@@ -317,21 +317,31 @@ export function renderPlants(arr,forme='table'){
 
         </div>
 
-        <div class="flex gap-2 pt-2">
-            <button
-                type="button"
-                class="flex-1 rounded-lg bg-[#EAF0E6] px-3 py-2 text-sm font-semibold text-[#263B2D] hover:bg-[#DCE7D5]"
-            >
-                Edit
-            </button>
+        <div class="flex items-center justify-center gap-2">
 
-            <button
-                type="button"
-                class="flex-1 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-100"
-            >
-                Delete
-            </button>
-        </div>
+        <button
+            type="button"
+            data-action="edit"
+            data-id="${elem.id}"
+            class="rounded-md bg-blue-50 px-3 py-1.5
+                   text-xs font-semibold text-blue-700
+                   hover:bg-blue-600 hover:text-white
+                   transition-colors">
+            Edit
+        </button>
+
+        <button
+            type="button"
+            data-action="delete"
+            data-id="${elem.id}"
+            class="rounded-md bg-red-50 px-3 py-1.5
+                   text-xs font-semibold text-red-600
+                   hover:bg-red-600 hover:text-white
+                   transition-colors">
+            Delete
+        </button>
+
+    </div>
     </div>
 
 `
@@ -388,4 +398,25 @@ export function renderWeather(weather){
     document.querySelector("#weather-wind").textContent = `${wind_speed_10m} km/h`;
     document.querySelector("#weather-rain").textContent = `${precipitation}%`;
     // document.querySelector("#weather-note").textContent = weather.note;
+}
+function selectCategory(arr){
+  let obj={}
+    arr.map(elem=>{
+        if(obj[elem.category]){
+            obj[elem.category]++
+        } else {
+            obj[elem.category]=1
+        }
+    })
+    return obj
+}
+export function renderCategoryOptions(arr){
+    const categorySelect = document.querySelector("#category-filter")
+    const categories=selectCategory(arr)
+    Object.keys(categories).forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categorySelect.append(option);
+    });
 }
