@@ -16,22 +16,24 @@ let data=loadData()
 if(data.length===0){
    data=await fetchData()
 }
-data=critiquestock(data)
+
 renderAlertStock(data)
 // console.log(selectCategory(data))
 let weatherData=await weatherVille("rabat")
 console.log(data)
 const state = {
     category: "",
+    stock: "",
     searchValue: "",
     sort:"",
     order: "asc",
     view:"grid"
 }
-console.log(searchPlant(data,state.searchValue))
-console.log(sortPlant(data,state.sort, state.order))
-console.log(combineFilters(data,state))
-console.log(filterPlant(data,state.category))
+function init(){
+renderPlants(combineFilters(data,state),state.view)
+renderStats(planStats(data));
+}
+init()
 
 let activeButton = viewIventory.querySelector(`[data-view="${state.view}"]`);
 
@@ -70,6 +72,7 @@ plantsContainer.addEventListener("click", (event) => {
         ajoutePlant(data, "modify", plant);
         renderPlants(combineFilters(data,state),state.view)
         renderStats(planStats(data));
+        
         console.log("Edit plant:", id);
     }
       
@@ -91,10 +94,11 @@ categorySelect.addEventListener("change", (event) => {
     state.category = event.target.value;
    renderPlants(combineFilters(data,state),state.view)
 });
-// stockSelect.addEventListener("change", (event) => {
-//     state.stock = event.target.value;
-//     renderPlants(combineFill(data,state),state.view)
-// });
+stockSelect.addEventListener("change", (event) => {
+   
+    state.stock = event.target.value.trim();
+   renderPlants(combineFilters(data,state),state.view)
+});
 sortSelect.addEventListener("change", (event) => {
     state.sort = event.target.value;
     renderPlants(combineFilters(data,state),state.view)

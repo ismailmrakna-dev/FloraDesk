@@ -17,10 +17,20 @@ export function filterPlant(data,filterValue){
     )    
    
 }
+export function filterStock(data,filterValue){
+    if(filterValue===""){
+        return data
+    }
+    return data.filter(plant=>
+       plant.stock[0].toLowerCase()===filterValue.toLowerCase()
+    )    
+   
+}
 
 export function combineFilters(data, stat) {
     let copy = [...data];
     copy = filterPlant(copy, stat.category);
+    copy=filterStock(copy,stat.stock)
     copy = searchPlant(copy, stat.searchValue);
     return sortPlant(copy, stat.sort, stat.order);
 }

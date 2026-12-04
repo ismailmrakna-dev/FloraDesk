@@ -1,3 +1,5 @@
+import {critiquestock} from "./plants.js"
+
 const url='http://localhost:3000/plants'
 export async function fetchData() {
     const res= await fetch("./plants.json")
@@ -5,7 +7,7 @@ export async function fetchData() {
      throw new Error(`Response Status: ${res.status}`)
     }
     const data=await res.json()
-    return data.plants
+    return critiquestock(data.plants)
 }
 export async function fetchDataApi() {
     const res= await fetch(url)
