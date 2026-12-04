@@ -4,9 +4,11 @@
   "description": "FloraDesk est un projet Front-End : Gestion  de plantes. &amp; Météo Agricole (FloraDesk : Plant Management &amp; Agricultural Weather)",
   "main": "index.js",
   "scripts": {
+    "server": "json-server --watch plants.json --port 3000",
     "dev": "npx @tailwindcss/cli -i ./css/input.css -o ./css/output.css --watch",
     "build": "npx @tailwindcss/cli -i ./css/input.css -o ./css/output.css --minify",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "concurrently \"npm run server\" \"npm run dev\""
   },
   "repository": {
     "type": "git",
@@ -23,5 +25,8 @@
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4"
   }
 }
