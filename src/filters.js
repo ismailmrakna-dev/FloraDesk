@@ -1,20 +1,28 @@
+
 export function searchPlant(data,searchValue){
-    if(searchValue===""){
+    if(searchValue.trim()===""){
         return data
     }
-    const searchResult=data.filter((plant)=>{
-        return plant.name.toLowerCase().includes(searchValue.toLowerCase())
-    })
-    return searchResult
+    return data.filter(plant=>
+        plant.name.toLowerCase().includes(searchValue.trim().toLowerCase())
+    )
+    
 }
 export function filterPlant(data,filterValue){
     if(filterValue===""){
         return data
     }
-    const filterResult=data.filter((plant)=>{
-        return plant.category.toLowerCase()===filterValue.toLowerCase()
-    })    
-    return filterResult
+    return data.filter(plant=>
+       plant.category.trim().toLowerCase()===filterValue.toLowerCase()
+    )    
+   
+}
+
+export function combineFilters(data, stat) {
+    let copy = [...data];
+    copy = filterPlant(copy, stat.category);
+    copy = searchPlant(copy, stat.searchValue);
+    return sortPlant(copy, stat.sort, stat.order);
 }
 export function sortPlant(dataArr ,sortValue ,order){
     const data=[...dataArr]
@@ -28,7 +36,7 @@ export function sortPlant(dataArr ,sortValue ,order){
         if(order==="desc"){
             return data.sort((a,b)=> b.name.localeCompare(a.name))
     }
-}
+    }
     if(sortValue==="price"){
             if(order==="asc"){
                 return data.sort((a,b)=>a.price-b.price)
