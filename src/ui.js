@@ -1,11 +1,18 @@
 export function renderPlants(arr,forme='table'){
-    const canPlant=document.querySelector("#plant-Container")
+    
+    const tableview=document.querySelector("#table-view")
     const tableBody=document.querySelector("#table-body")
+    const gridview=document.querySelector("#cards-view")
+    
     if(forme==='table'){
+        gridview.innerHTML=""
         tableBody.innerHTML=""
+        tableview.classList.remove("hidden")
     }
     if(forme==='grid'|| forme==='list'){
-        canPlant.innerHTML=""
+      gridview.innerHTML=""
+      tableview.classList.add("hidden")
+
     }
     
     arr.forEach(elem => {
@@ -31,9 +38,8 @@ export function renderPlants(arr,forme='table'){
                                     <td class="px-4 py-4 text-sm font-semibold text-slate-800">${elem.quantity}</td>
                                     <td class="px-4 py-4 text-sm text-slate-600">${elem.price}</td>
                                     <td class="px-4 py-4">
-                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-700">
-                                            <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                                            
+                                        <span class="inline-flex items-center rounded-full px-3 py-1text-xs font-semibold ${elem.stock[1]}">
+                                            ${elem.stock[0]}
                                         </span>
                                     </td>
                                     
@@ -55,7 +61,10 @@ export function renderPlants(arr,forme='table'){
 
         tableBody.append(plant) 
         }  
-        else if (forme==='list'){
+
+
+
+        else if (forme === 'list'){
         const plant=document.createElement("article")
         plant.className='group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg'
         plant.dataset.id= `${elem.id}`
@@ -89,7 +98,7 @@ export function renderPlants(arr,forme='table'){
     <!-- Plant name -->
     <div class="mb-4">
       <h3 class="text-xl font-bold text-gray-900">
-        ${elem.name}
+        ${elem.name} ls
       </h3>
 
       <p class="mt-1 text-sm text-gray-500">
@@ -106,7 +115,7 @@ export function renderPlants(arr,forme='table'){
         </p>
 
         <p class="mt-1 font-semibold text-gray-800">
-          ${elem.scientificName}
+          ${elem.quantity}
         </p>
       </div>
 
@@ -215,12 +224,12 @@ export function renderPlants(arr,forme='table'){
     <!-- Stock quantity -->
     <div class="mb-4 rounded-xl bg-gray-50 p-3">
       <div class="flex items-center justify-between">
-        <span class="text-sm text-gray-500">
-          Available stock
+        <span class="inline-flex items-center rounded-full px-3 py-1text-xs font-semibold ${elem.stock[1]}">
+                                            ${elem.stock[0]}
         </span>
 
-        <span class="text-sm font-bold text-red-600">
-          4 plants
+        <span class="text-sm font-bold ${elem.stock[1]}">
+          ${elem.quantity} plants
         </span>
       </div>
 
@@ -235,7 +244,7 @@ export function renderPlants(arr,forme='table'){
         <button
             type="button"
             data-action="edit"
-            data-id="${plant.id}"
+            data-id="${elem.id}"
             class="rounded-md bg-blue-50 px-3 py-1.5
                    text-xs font-semibold text-blue-700
                    hover:bg-blue-600 hover:text-white
@@ -246,7 +255,7 @@ export function renderPlants(arr,forme='table'){
         <button
             type="button"
             data-action="delete"
-            data-id="${plant.id}"
+            data-id="${elem.id}"
             class="rounded-md bg-red-50 px-3 py-1.5
                    text-xs font-semibold text-red-600
                    hover:bg-red-600 hover:text-white
@@ -260,7 +269,7 @@ export function renderPlants(arr,forme='table'){
 `
 
 
-        canPlant.append(plant) 
+        gridview.append(plant) 
         }   
     else if (forme==='grid'){
         const plant=document.createElement("article")
@@ -275,8 +284,8 @@ export function renderPlants(arr,forme='table'){
         >
 
         <!-- Critical stock badge -->
-        <span class="absolute right-3 top-3 rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
-            Critical Stock
+        <span class="absolute right-3 top-3 rounded-full bg-red-100 px-3 py-1 ${elem.stock[1]}">
+            ${elem.stock[0]}
         </span>
     </div>
 
@@ -345,7 +354,7 @@ export function renderPlants(arr,forme='table'){
     </div>
 
 `
-        canPlant.append(plant) 
+        gridview.append(plant) 
         }                      
     });
 }
@@ -399,13 +408,13 @@ export function renderWeather(weather){
     document.querySelector("#weather-rain").textContent = `${precipitation}%`;
     // document.querySelector("#weather-note").textContent = weather.note;
 }
-function selectCategory(arr){
+export function selectCategory(arr){
   let obj={}
     arr.map(elem=>{
         if(obj[elem.category]){
-            obj[elem.category]++
+            obj[elem.category].push(elem)
         } else {
-            obj[elem.category]=1
+            obj[elem.category]=[elem]
         }
     })
     return obj
@@ -419,4 +428,30 @@ export function renderCategoryOptions(arr){
         option.textContent = category;
         categorySelect.append(option);
     });
+}
+export function renderAlertStock(data){
+  const alertCrt=document.querySelector("#alert-container")
+  const numAlert= document.querySelector("#num-alert")
+  let cmp=0
+  alertCrt.innerHTML=""
+  data.filter(pl=>pl.stock[0]==="Critical Stock"||pl.stock[0]==="Repture").forEach(elem=>{
+    cmp++
+    const alert=document.createElement('div')
+    alert.className="flex items-center gap-3"
+    alert.innerHTML=`
+                                <div
+                                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+                                    <img class="w-full h-full rounded-xl" src=" ${elem.image}" alt="">
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="truncate text-sm font-semibold text-slate-800">${elem.name}</p>
+                                    <p class="text-xs text-slate-400">Only ${elem.quantity} units left</p>
+                                </div>
+                                <span class="inline-flex items-center rounded-full px-3 py-1text-xs font-semibold ${elem.stock[1]}">
+                                            ${elem.stock[0]}
+                                </span>
+                            `
+                    alertCrt.append(alert)        
+  })
+  numAlert.textContent=cmp
 }
