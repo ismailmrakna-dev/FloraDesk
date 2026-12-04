@@ -191,3 +191,23 @@ export function deletePlant(arr, plantId) {
         arr.splice(index, 1)
     }
 }
+export function critiquestock(data){
+    return data.map(pl=>{
+        if(pl.quantity===0){
+            pl.stock=["Repture","bg-gray-100 text-gray-600"]
+            return pl
+        }
+        else if(pl.quantity <= 5){
+            pl.stock=["Critical Stock","bg-red-100 text-red-700"]
+            return pl
+        }
+        else if(pl.quantity < 10){
+            pl.stock=["Low Stock","bg-amber-100 text-amber-700"]
+            return pl
+        }
+        else {
+            pl.stock=["In Stock","bg-green-100 text-green-700"]
+            return pl
+        }
+    })
+}
