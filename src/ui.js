@@ -506,3 +506,23 @@ export function renderPagination(data,numPage,view){
   }
   }) 
 }
+export function renderDetail(plant){
+   const modal = document.querySelector("#plant-modal");
+   document.querySelector("#modal-id").textContent =`REFERENCE: ${plant.id}`;
+   document.querySelector("#modal-plant-name").textContent = `${plant.name}`;
+   document.querySelector("#modal-scientific-name").textContent = `${plant.scientificName}`;
+   document.querySelector("#modal-quantity").textContent = ` ${plant.quantity}`;
+   const image= document.querySelector("#modal-image")  
+   image.src=plant.image
+   image.alt=plant.src   
+   document.querySelector("#modal-scientific-name").textContent = `${plant.scientificName}`; 
+   document.querySelector("#modal-category").textContent = plant.category;  
+   document.querySelector("#modal-watering").textContent=plant.watering 
+   document.querySelector("#modal-exposure").textContent = plant.exposition;  
+   document.querySelector("#modal-price").textContent =`${plant.price} DH`
+   const stock=document.querySelector("#modal-stock");
+   stock.className=plant.stock[1]
+   stock.textContent=plant.stock[0]
+
+   modal.showModal();                 
+}
