@@ -4,8 +4,8 @@ export function saveData(arr){
 export function loadData(){
     return JSON.parse(localStorage.getItem("plant-Dt"))||[]
 }
-export function saveVille(ville,weather){
-    localStorage.setItem("ville-weather", JSON.stringify({name:ville,weather:weather}))
+export function saveVille(weather){
+    localStorage.setItem("ville-weather", JSON.stringify(weather))
 }
 export function loadVille(){
     return JSON.parse(localStorage.getItem("ville-weather"))||{}

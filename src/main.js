@@ -1,9 +1,9 @@
 import { fetchData } from "./api.js"
-import { loadData } from "./storage.js"
-import { renderPlants , renderStats, renderWeather, selectCategory, renderAlertStock} from "./ui.js"
-import { weatherVille } from "./weather.js"
-import { planStats, ajoutePlant, deletePlant , critiquestock} from "./plants.js"
-import {combineFilters, searchPlant, filterPlant, sortPlant } from "./filters.js"
+import { loadData , loadVille} from "./storage.js"
+import { renderPlants , renderStats, renderWeather, renderAlertStock} from "./ui.js"
+import { weatherVille, getWeather } from "./weather.js"
+import { planStats, ajoutePlant, deletePlant } from "./plants.js"
+import {combineFilters } from "./filters.js"
 
 const plantsContainer = document.querySelector("#plant-Container")
 const searchInput = document.querySelector("#plant-search")
@@ -16,10 +16,15 @@ let data=loadData()
 if(data.length===0){
    data=await fetchData()
 }
-
+await getWeather("casa")
 renderAlertStock(data)
-// console.log(selectCategory(data))
-let weatherData=await weatherVille("rabat")
+
+const todayWeather=loadVille()
+renderWeather(todayWeather)
+if(!todayWeather){
+let weatherData=await weatherVille("Rabat")
+renderWeather(weatherData)
+}
 console.log(data)
 const state = {
     category: "",
@@ -29,7 +34,13 @@ const state = {
     order: "asc",
     view:"grid"
 }
-function init(){
+async function init(){
+const todayWeather=loadVille()
+renderWeather(todayWeather)
+if(!todayWeather){
+let weatherData=await weatherVille("Rabat")
+renderWeather(weatherData)
+}   
 renderPlants(combineFilters(data,state),state.view)
 renderStats(planStats(data));
 }

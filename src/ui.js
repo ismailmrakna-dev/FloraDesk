@@ -455,3 +455,54 @@ export function renderAlertStock(data){
   })
   numAlert.textContent=cmp
 }
+export function renderPagination(data,numPage,view){
+  const btnNext=document.querySelector("#next-btn")
+  const btnperv=document.querySelector("#prev-btn")
+  const btnNum=document.querySelector("#page-btn")
+  const btnContainer=document.querySelector("#pagination-container")
+  const pagesof=document.querySelector('#pagesof')
+  // initial creating
+  let currentPage=1  
+  let startpage=0
+  let endPage=startpage+numPage
+  let pages =Math.ceil(data.length/numPage)
+  let copy=data.slice(startpage,endPage)
+  renderPlants(copy,view)
+  pagesof.innerHTML=`Showing <span class="font-semibold text-slate-600">${currentPage}</span> of
+                    <span class="font-semibold text-slate-600">${pages}</span> plants`
+   
+ /// event pagination
+  btnContainer.addEventListener("click",(e)=>{
+    const btnClk=e.target.closest()
+    if(!btnClk) return
+    if(btnClk) {
+    startpage=0
+    endPage=startpage+numPage 
+    copy=data.slice(startpage,endPage)
+    renderPlants(copy,view)
+    currentPage++
+    pagesof.innerHTML=`Showing <span class="font-semibold text-slate-600">${currentPage}</span> of
+                    <span class="font-semibold text-slate-600">${pages}</span> plants`
+   }
+   else if(btnClk){
+    startpage=endPage
+    endPage=endPage-numPage 
+    copy=data.slice(startpage,endPage)
+    renderPlants(copy,view)
+    currentPage++
+    pagesof.innerHTML=`Showing <span class="font-semibold text-slate-600">${currentPage}</span> of
+                    <span class="font-semibold text-slate-600">${pages}</span> plants`
+   }
+   if(startpage-numPage>0 && startpage+numPage<data.length){
+    btnNext.disabled=false
+    btnNext.disabled=false
+
+   }
+   if(startpage-numPage<=0) {
+     btnperv.disabled=true
+  }
+  if(startpage+numPage>data.length) {
+     btnNext.disabled=true
+  }
+  }) 
+}
