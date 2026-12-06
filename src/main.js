@@ -1,9 +1,9 @@
 import { fetchData } from "./api.js"
-import { loadData } from "./storage.js"
-import { renderPlants , renderStats, renderWeather, selectCategory, renderAlertStock} from "./ui.js"
-import { weatherVille } from "./weather.js"
-import { planStats, ajoutePlant, deletePlant , critiquestock} from "./plants.js"
-import {combineFilters, searchPlant, filterPlant, sortPlant } from "./filters.js"
+import { loadData , loadVille} from "./storage.js"
+import { renderPlants , renderStats, renderWeather, renderAlertStock,renderDetail,renderPagination,renderCategoryOptions} from "./ui.js"
+import { weatherVille, getWeather } from "./weather.js"
+import { planStats, ajoutePlant, deletePlant } from "./plants.js"
+import {combineFilters } from "./filters.js"
 
 const plantsContainer = document.querySelector("#plant-Container")
 const searchInput = document.querySelector("#plant-search")
@@ -12,15 +12,26 @@ const stockSelect = document.querySelector("#stock-filter")
 const sortSelect = document.querySelector("#sort-filter")
 const orderSelect = document.querySelector("#order-filter")
 const viewIventory=document.querySelector('#viewIventory')
+//details plants
+const modal = document.querySelector("#plant-modal")
+const btnClose = document.querySelector("#close-modal")
+
 let data=loadData()
 if(data.length===0){
    data=await fetchData()
 }
-
+await getWeather("casablanca")
 renderAlertStock(data)
-// console.log(selectCategory(data))
-let weatherData=await weatherVille("rabat")
+
+const todayWeather=loadVille()
+renderWeather(todayWeather)
+if(!todayWeather){
+let weatherData=await weatherVille("Rabat")
+renderWeather(weatherData)
+}
 console.log(data)
+// render category
+renderCategoryOptions(data)
 const state = {
     category: "",
     stock: "",
@@ -29,12 +40,18 @@ const state = {
     order: "asc",
     view:"grid"
 }
-function init(){
-renderPlants(combineFilters(data,state),state.view)
+async function init(){
+const todayWeather=loadVille()
+renderWeather(todayWeather)
+if(!todayWeather){
+let weatherData=await weatherVille("Rabat")
+renderWeather(weatherData)
+}   
+renderPagination(combineFilters(data,state),20,state.view)
 renderStats(planStats(data));
 }
 init()
-
+// event buttons view change style 
 let activeButton = viewIventory.querySelector(`[data-view="${state.view}"]`);
 
 viewIventory.addEventListener("click",(e)=>{
@@ -48,9 +65,15 @@ viewIventory.addEventListener("click",(e)=>{
    activeButton.classList.add("text-green-700", "shadow-sm","bg-white");
    console.log(btnView.dataset.view)
    state.view=btnView.dataset.view
-   renderPlants(combineFilters(data,state),state.view)
+   renderPagination(combineFilters(data,state),20,state.view)
    renderStats(planStats(data));
 })
+
+
+btnClose.addEventListener("click",()=>{
+   modal.close()
+})
+
 
 
 // Event delegation for edit and delete buttons
@@ -58,8 +81,8 @@ plantsContainer.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     
     
-    if (!button) return;
-    event.stopPropagation();
+    if(button){
+    event.stopPropagation();  
     const id = button.dataset.id;
     const action = button.dataset.action;
     const plant = data.find(plant => plant.id === id);
@@ -68,44 +91,55 @@ plantsContainer.addEventListener("click", (event) => {
         return;
     }
     if (action === "edit") {
-        
         ajoutePlant(data, "modify", plant);
-        renderPlants(combineFilters(data,state),state.view)
-        renderStats(planStats(data));
-        
         console.log("Edit plant:", id);
+        
     }
       
 
     if (action === "delete") {
         deletePlant(data, id);
-        renderPlants(combineFilters(data,state),state.view)
-        renderStats(planStats(data));
         console.log("Delete plant:", id);
+        
     }
-     
+      renderPagination(combineFilters(data,state),20,state.view)
+      renderStats(planStats(data))
+   return}
+
+     const card= event.target.closest(".group")
+     if(card){
+        event.stopPropagation();
+        const id = card.dataset.id;
+        const plant = data.find(pl=>pl.id===id)
+        if (!plant) {
+            console.log("Plant not found:", id)
+            return
+        }
+        renderDetail(plant)
+        return
+     }
 });
 /// filters search and sort events
 searchInput.addEventListener("input", (event) => {
     state.searchValue = event.target.value.trim();
-    renderPlants(combineFilters(data,state),state.view)
+    renderPagination(combineFilters(data,state),20,state.view)
 });
 categorySelect.addEventListener("change", (event) => {
     state.category = event.target.value;
-   renderPlants(combineFilters(data,state),state.view)
+   renderPagination(combineFilters(data,state),20,state.view)
 });
 stockSelect.addEventListener("change", (event) => {
    
     state.stock = event.target.value.trim();
-   renderPlants(combineFilters(data,state),state.view)
+   renderPagination(combineFilters(data,state),20,state.view)
 });
 sortSelect.addEventListener("change", (event) => {
     state.sort = event.target.value;
-    renderPlants(combineFilters(data,state),state.view)
+    renderPagination(combineFilters(data,state),20,state.view)
 });
 orderSelect.addEventListener("change", (event) => {
    state.order = event.target.value;
-   renderPlants(combineFilters(data,state),state.view)
+   renderPagination(combineFilters(data,state),20,state.view)
 });
 
 

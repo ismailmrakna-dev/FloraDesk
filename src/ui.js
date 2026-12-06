@@ -18,7 +18,7 @@ export function renderPlants(arr,forme='table'){
     arr.forEach(elem => {
         if (forme==='table'){
         const plant=document.createElement("tr")
-        plant.className='transition hover:bg-slate-50/70'
+        plant.className='group transition hover:bg-slate-50/70'
         plant.dataset.id= `${elem.id}`
         plant.innerHTML=`<td class="px-6 py-4">
                                         <div class="flex items-center gap-3">
@@ -273,7 +273,7 @@ export function renderPlants(arr,forme='table'){
         }   
     else if (forme==='grid'){
         const plant=document.createElement("article")
-        plant.className='overflow-hidden rounded-2xl border border-[#E5EAE2] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md'
+        plant.className='group overflow-hidden rounded-2xl border border-[#E5EAE2] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md'
         plant.dataset.id= `${elem.id}`
         plant.innerHTML=`
     <div class="relative h-48 bg-[#F0F4EC]">
@@ -421,6 +421,7 @@ export function selectCategory(arr){
 }
 export function renderCategoryOptions(arr){
     const categorySelect = document.querySelector("#category-filter")
+    categorySelect.innerHTML=`<option value="">Select category</option>`
     const categories=selectCategory(arr)
     Object.keys(categories).forEach(category => {
         const option = document.createElement("option");
@@ -454,4 +455,88 @@ export function renderAlertStock(data){
                     alertCrt.append(alert)        
   })
   numAlert.textContent=cmp
+}
+export function renderPagination(data,numPage,view){
+  const btnNext=document.querySelector("#next-btn")
+  const btnperv=document.querySelector("#prev-btn")
+  const btnNum=document.querySelector("#page-btn")
+  const btnContainer=document.querySelector("#pagination-container")
+  const pagesof=document.querySelector('#pagesof')
+  // initial creating
+  let currentPage=1  
+  let startpage=0
+  let endPage=startpage+numPage
+  let pages =Math.ceil(data.length/numPage)
+  let copy=data.slice(startpage,endPage)
+  renderPlants(copy,view)
+  btnNum.textContent=currentPage
+  pagesof.innerHTML=`Showing <span class="font-semibold text-slate-600">${currentPage}</span> of
+                    <span class="font-semibold text-slate-600">${pages}</span> plants`
+   
+ /// event pagination
+  btnContainer.addEventListener("click",(e)=>{
+    const btnClk=e.target.closest("button")
+    if(!btnClk) return
+    if(currentPage>1 && currentPage<pages){
+    btnNext.disabled=false
+    btnperv.disabled=false
+    btnperv.classList.remove("disabled:opacity-40", "disabled:cursor-not-allowed")
+    btnNext.classList.remove("disabled:opacity-40", "disabled:cursor-not-allowed")
+
+   }
+   if(currentPage<=1) {
+     btnperv.disabled=true
+     btnperv.classList.add("disabled:opacity-40", "disabled:cursor-not-allowed")
+  }
+  if(currentPage>=pages) {
+     btnNext.disabled=true
+     btnNext.classList.add("disabled:opacity-40", "disabled:cursor-not-allowed")
+  }
+    if(btnClk.dataset.action==="next" && !btnNext.disabled) {
+    startpage+=numPage
+    endPage=startpage + numPage 
+    console.log(startpage,endPage)
+    copy=data.slice(startpage,endPage)
+    console.log(copy)
+    renderPlants(copy,view)
+    currentPage++
+    btnNum.textContent=currentPage
+    pagesof.innerHTML=`Showing <span class="font-semibold text-slate-600">${currentPage}</span> of
+                    <span class="font-semibold text-slate-600">${pages}</span> plants`
+   }
+   if(btnClk.dataset.action==="previous" && !btnperv.disabled){
+    startpage -= numPage
+    endPage=endPage-numPage 
+    copy=data.slice(startpage,endPage)
+    renderPlants(copy,view)
+    currentPage--
+    btnNum.textContent=currentPage
+    pagesof.innerHTML=`Showing <span class="font-semibold text-slate-600">${currentPage}</span> of
+                    <span class="font-semibold text-slate-600">${pages}</span> plants`
+   }
+   
+  }) 
+}
+export function renderDetail(plant){
+   const modal = document.querySelector("#plant-modal");
+   document.querySelector("#modal-id").textContent =`REFERENCE: ${plant.id}`;
+   document.querySelector("#modal-plant-name").textContent = `${plant.name}`;
+   document.querySelector("#modal-scientific-name").textContent = `${plant.scientificName}`;
+   document.querySelector("#modal-quantity").textContent = ` ${plant.quantity}`;
+   const image= document.querySelector("#modal-image")  
+   image.src=plant.image
+   image.alt=plant.src   
+   document.querySelector("#modal-scientific-name").textContent = `${plant.scientificName}`; 
+   document.querySelector("#modal-category").textContent = plant.category;  
+   document.querySelector("#modal-watering").textContent=plant.watering 
+   document.querySelector("#modal-exposure").textContent = plant.exposition; 
+   document.querySelector("#modal-price").textContent =`${plant.price} DH`
+   document.querySelector("#modal-total").textContent =`${plant.price*plant.quantity} DH`
+   const stock=document.querySelector("#modal-stock");
+   stock.className=plant.stock[1]
+   stock.textContent=plant.stock[0]
+   console.log(modal);
+   console.log(modal.tagName);
+   console.log(plant)
+   modal.showModal();                 
 }
