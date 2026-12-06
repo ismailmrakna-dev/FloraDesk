@@ -18,7 +18,7 @@ export function renderPlants(arr,forme='table'){
     arr.forEach(elem => {
         if (forme==='table'){
         const plant=document.createElement("tr")
-        plant.className='transition hover:bg-slate-50/70'
+        plant.className='group transition hover:bg-slate-50/70'
         plant.dataset.id= `${elem.id}`
         plant.innerHTML=`<td class="px-6 py-4">
                                         <div class="flex items-center gap-3">
@@ -273,7 +273,7 @@ export function renderPlants(arr,forme='table'){
         }   
     else if (forme==='grid'){
         const plant=document.createElement("article")
-        plant.className='overflow-hidden rounded-2xl border border-[#E5EAE2] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md'
+        plant.className='group overflow-hidden rounded-2xl border border-[#E5EAE2] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md'
         plant.dataset.id= `${elem.id}`
         plant.innerHTML=`
     <div class="relative h-48 bg-[#F0F4EC]">
@@ -473,37 +473,46 @@ export function renderPagination(data,numPage,view){
    
  /// event pagination
   btnContainer.addEventListener("click",(e)=>{
-    const btnClk=e.target.closest()
+    const btnClk=e.target.closest("button")
     if(!btnClk) return
-    if(btnClk) {
-    startpage=0
-    endPage=startpage+numPage 
+    if(currentPage>1 && currentPage<pages){
+    btnNext.disabled=false
+    btnperv.disabled=false
+    btnperv.classList.remove("disabled:opacity-40", "disabled:cursor-not-allowed")
+    btnNext.classList.remove("disabled:opacity-40", "disabled:cursor-not-allowed")
+
+   }
+   if(currentPage<=1) {
+     btnperv.disabled=true
+     btnperv.classList.add("disabled:opacity-40", "disabled:cursor-not-allowed")
+  }
+  if(currentPage>=pages) {
+     btnNext.disabled=true
+     btnNext.classList.add("disabled:opacity-40", "disabled:cursor-not-allowed")
+  }
+    if(btnClk.dataset.action==="next" && !btnNext.disabled) {
+    startpage+=numPage
+    endPage=startpage + numPage 
+    console.log(startpage,endPage)
     copy=data.slice(startpage,endPage)
+    console.log(copy)
     renderPlants(copy,view)
     currentPage++
+    btnNum.textContent=currentPage
     pagesof.innerHTML=`Showing <span class="font-semibold text-slate-600">${currentPage}</span> of
                     <span class="font-semibold text-slate-600">${pages}</span> plants`
    }
-   else if(btnClk){
-    startpage=endPage
+   if(btnClk.dataset.action==="previous" && !btnperv.disabled){
+    startpage -= numPage
     endPage=endPage-numPage 
     copy=data.slice(startpage,endPage)
     renderPlants(copy,view)
-    currentPage++
+    currentPage--
+    btnNum.textContent=currentPage
     pagesof.innerHTML=`Showing <span class="font-semibold text-slate-600">${currentPage}</span> of
                     <span class="font-semibold text-slate-600">${pages}</span> plants`
    }
-   if(startpage-numPage>0 && startpage+numPage<data.length){
-    btnNext.disabled=false
-    btnNext.disabled=false
-
-   }
-   if(startpage-numPage<=0) {
-     btnperv.disabled=true
-  }
-  if(startpage+numPage>data.length) {
-     btnNext.disabled=true
-  }
+   
   }) 
 }
 export function renderDetail(plant){
@@ -518,11 +527,14 @@ export function renderDetail(plant){
    document.querySelector("#modal-scientific-name").textContent = `${plant.scientificName}`; 
    document.querySelector("#modal-category").textContent = plant.category;  
    document.querySelector("#modal-watering").textContent=plant.watering 
-   document.querySelector("#modal-exposure").textContent = plant.exposition;  
+   document.querySelector("#modal-exposure").textContent = plant.exposition; 
    document.querySelector("#modal-price").textContent =`${plant.price} DH`
+   document.querySelector("#modal-total").textContent =`${plant.price*plant.quantity} DH`
    const stock=document.querySelector("#modal-stock");
    stock.className=plant.stock[1]
    stock.textContent=plant.stock[0]
-
+   console.log(modal);
+   console.log(modal.tagName);
+   console.log(plant)
    modal.showModal();                 
 }
