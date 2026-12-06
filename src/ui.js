@@ -421,6 +421,7 @@ export function selectCategory(arr){
 }
 export function renderCategoryOptions(arr){
     const categorySelect = document.querySelector("#category-filter")
+    categorySelect.innerHTML=`<option value="">Select category</option>`
     const categories=selectCategory(arr)
     Object.keys(categories).forEach(category => {
         const option = document.createElement("option");
@@ -468,6 +469,7 @@ export function renderPagination(data,numPage,view){
   let pages =Math.ceil(data.length/numPage)
   let copy=data.slice(startpage,endPage)
   renderPlants(copy,view)
+  btnNum.textContent=currentPage
   pagesof.innerHTML=`Showing <span class="font-semibold text-slate-600">${currentPage}</span> of
                     <span class="font-semibold text-slate-600">${pages}</span> plants`
    

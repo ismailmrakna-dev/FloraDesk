@@ -30,6 +30,8 @@ let weatherData=await weatherVille("Rabat")
 renderWeather(weatherData)
 }
 console.log(data)
+// render category
+renderCategoryOptions(data)
 const state = {
     category: "",
     stock: "",
