@@ -5,6 +5,8 @@ import { weatherVille, getWeather } from "./weather.js"
 import { planStats, ajoutePlant, deletePlant } from "./plants.js"
 import {combineFilters } from "./filters.js"
 
+
+const notification=document.querySelector("#noti-message")
 const plantsContainer = document.querySelector("#plant-Container")
 const searchInput = document.querySelector("#plant-search")
 const categorySelect = document.querySelector("#category-filter")
@@ -16,9 +18,16 @@ const viewIventory=document.querySelector('#viewIventory')
 const modal = document.querySelector("#plant-modal")
 const btnClose = document.querySelector("#close-modal")
 
-let data=loadData()
-if(data.length===0){
-   data=await fetchData()
+let data = loadData();
+
+if (!data) {
+    try {
+        data = await fetchData();
+        saveData(data);
+    } catch (error) {
+        gestionEtat(notification,`"Failed to load plants:", ${error}`,"error")
+        data = [];
+    }
 }
 renderAlertStock(data)
 console.log(data)

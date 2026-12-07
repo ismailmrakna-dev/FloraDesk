@@ -523,7 +523,14 @@ export function renderPagination(data,numPage,view){
   btnNum.textContent=currentPage
   pagesof.innerHTML=`Showing <span class="font-semibold text-slate-600">${currentPage}</span> of
                     <span class="font-semibold text-slate-600">${pages}</span> plants`
-   
+   if(currentPage<=1) {
+     btnperv.disabled=true
+     btnperv.classList.add("disabled:opacity-40", "disabled:cursor-not-allowed")
+  }
+  if(currentPage>=pages) {
+     btnNext.disabled=true
+     btnNext.classList.add("disabled:opacity-40", "disabled:cursor-not-allowed")
+  }
  /// event pagination
   btnContainer.addEventListener("click",(e)=>{
     const btnClk=e.target.closest("button")
@@ -565,7 +572,14 @@ export function renderPagination(data,numPage,view){
     pagesof.innerHTML=`Showing <span class="font-semibold text-slate-600">${currentPage}</span> of
                     <span class="font-semibold text-slate-600">${pages}</span> plants`
    }
-   
+   if(currentPage<=1) {
+     btnperv.disabled=true
+     btnperv.classList.add("disabled:opacity-40", "disabled:cursor-not-allowed")
+  }
+  if(currentPage>=pages) {
+     btnNext.disabled=true
+     btnNext.classList.add("disabled:opacity-40", "disabled:cursor-not-allowed")
+  }
   }) 
 }
 export function renderDetail(plant){
