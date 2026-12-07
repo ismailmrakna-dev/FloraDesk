@@ -8,10 +8,16 @@ export function renderPlants(arr,forme='table'){
         gridview.innerHTML=""
         tableBody.innerHTML=""
         tableview.classList.remove("hidden")
+        if(arr.length===0){
+             gestionEtat(tableBody,"No plants exist in this parts","noResults")
+         }
     }
     if(forme==='grid'|| forme==='list'){
       gridview.innerHTML=""
       tableview.classList.add("hidden")
+      if(arr.length===0){
+             gestionEtat(gridview,"No plants exist in this parts","noResults")
+         }
 
     }
     
@@ -393,21 +399,98 @@ export function renderStats(stats){
    references.textContent=stats.references
    quantity.textContent=stats.quantityTotal
    chiffres.textContent=stats.chiffres
-   newPlants.textContent=`+${Math.floor(stats.references*0.1)} new`
+   newPlants.textContent=`+${Math.floor(stats.references*0.08)} new`
 }
 
-export function renderWeather(weather){
-  const {time, interval, temperature_2m, precipitation, wind_speed_10m} = weather;
-    document.querySelector("#weather-location").textContent = weather.location+", Morocco";
-    // document.querySelector("#weather-description").textContent = weather.description;
-    document.querySelector("#weather-overview").textContent = time;
-    document.querySelector("#weather-temperature").textContent = `${temperature_2m}°`;
-    document.querySelector("#weather-state").textContent = `${precipitation > 50 ? "Rainy" : "Sunny"}`;
-    document.querySelector("#weather-humidity").textContent = `${precipitation}%`;
-    document.querySelector("#weather-wind").textContent = `${wind_speed_10m} km/h`;
-    document.querySelector("#weather-rain").textContent = `${precipitation}%`;
-    // document.querySelector("#weather-note").textContent = weather.note;
+
+export function renderWeather(weather) {
+    const current = weather.current;
+
+    const icons = {
+        sunny: "☀️",
+        mostly_sunny: "🌤️",
+        partly_sunny: "⛅",
+        partly_clear: "🌤️",
+        clear: "☀️",
+        mostly_clear: "🌙",
+        cloudy: "☁️",
+        mostly_cloudy: "🌥️",
+        fog: "🌫️",
+        rain: "🌧️",
+        snow: "❄️",
+        thunderstorm: "⛈️"
+    };
+
+    // Current weather
+    document.querySelector("#weather-location").textContent =
+        weather.location
+
+    document.querySelector("#weather-temperature").textContent =
+        Math.round(current.temperature);
+
+    document.querySelector("#weather-description").textContent =
+        current.summary;
+
+    document.querySelector("#weather-cloud").textContent =
+        `${current.cloud_cover}%`;
+
+    document.querySelector("#weather-wind").textContent =
+        `${current.wind.speed}`;
+
+    document.querySelector("#weather-rain").textContent =
+        `${current.precipitation.total} mm`;
+
+    document.querySelector("#weather-direction").textContent =
+        current.wind.dir;
+
+    const currentIcon = current.summary
+        .toLowerCase()
+        .replaceAll(" ", "_");
+
+    document.querySelector("#weather-icon").textContent =
+        icons[currentIcon] || "🌤️";
+
+    // Date
+    const date = weather.hourly?.data?.[0]?.date;
+
+    document.querySelector("#weather-date").textContent =
+        date ? new Date(date).toLocaleDateString() : "Current conditions";
+
+    // Daily forecast
+    const forecast = document.querySelector("#weather-forecast");
+
+    forecast.innerHTML = weather.daily.data.map(day => {
+        const date = new Date(`${day.day}T12:00:00`);
+
+        const dayName = date.toLocaleDateString("en", {
+            weekday: "short"
+        });
+
+        return `
+            <div class="rounded-xl border border-slate-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+
+                <p class="text-sm font-semibold text-slate-500">
+                    ${dayName}
+                </p>
+
+                <div class="my-3 text-3xl">
+                    ${icons[day.weather] || "🌤️"}
+                </div>
+
+                <p class="min-h-10 text-xs text-slate-500">
+                    ${day.summary}
+                </p>
+
+                <p class="mt-2 text-xs font-bold text-green-800">
+                    ${day.day}
+                </p>
+
+            </div>
+        `;
+    }).join("");
 }
+
+
 export function selectCategory(arr){
   let obj={}
     arr.map(elem=>{

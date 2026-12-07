@@ -1,6 +1,6 @@
 import { fetchData } from "./api.js"
-import { loadData , loadVille} from "./storage.js"
-import { renderPlants , renderStats, renderWeather, renderAlertStock,renderDetail,renderPagination,renderCategoryOptions} from "./ui.js"
+import { loadData , loadVille, saveData} from "./storage.js"
+import { gestionEtat , renderStats, renderWeather, renderAlertStock,renderDetail,renderPagination,renderCategoryOptions} from "./ui.js"
 import { weatherVille, getWeather } from "./weather.js"
 import { planStats, ajoutePlant, deletePlant } from "./plants.js"
 import {combineFilters } from "./filters.js"
@@ -20,15 +20,7 @@ let data=loadData()
 if(data.length===0){
    data=await fetchData()
 }
-await getWeather("casablanca")
 renderAlertStock(data)
-
-const todayWeather=loadVille()
-renderWeather(todayWeather)
-if(!todayWeather){
-let weatherData=await weatherVille("Rabat")
-renderWeather(weatherData)
-}
 console.log(data)
 // render category
 renderCategoryOptions(data)
@@ -40,13 +32,46 @@ const state = {
     order: "asc",
     view:"grid"
 }
-async function init(){
-const todayWeather=loadVille()
-renderWeather(todayWeather)
-if(!todayWeather){
-let weatherData=await weatherVille("Rabat")
-renderWeather(weatherData)
-}   
+
+const cityInput = document.querySelector("#weather-city");
+const searchBtn = document.querySelector("#weather-search-btn");
+const message = document.querySelector("#weather-message");
+let weatherday=loadVille()
+        if(!weatherday){
+         weatherday = await getWeather("Safi");
+}
+renderWeather(weatherday);
+
+ajoutePlant(data)
+async function searchWeather() {
+    const city = cityInput.value.trim();
+    if (!city) {
+        message.textContent = "Please enter a city name.";
+        gestionEtat(message,"Please enter a city name.","noResults")
+        return;
+    }
+    try {
+        searchBtn.disabled = true;
+        gestionEtat(message,"Loading weather...","loading")
+        const weather = await getWeather(city);
+        
+        if (!weather?.current || !weather?.daily?.data) {
+            throw new Error("Weather data not found.");
+        }
+
+        renderWeather(weather);
+        message.textContent = "";
+
+    } catch (error) {
+        gestionEtat(message, error.message || "Unable to load weather.","error")
+
+    } finally {
+        searchBtn.disabled = false;
+    }
+}
+searchBtn.addEventListener("click", searchWeather);
+
+async function init(){ 
 renderPagination(combineFilters(data,state),20,state.view)
 renderStats(planStats(data));
 }
@@ -79,7 +104,6 @@ btnClose.addEventListener("click",()=>{
 // Event delegation for edit and delete buttons
 plantsContainer.addEventListener("click", (event) => {
     const button = event.target.closest("button");
-    
     
     if(button){
     event.stopPropagation();  
