@@ -456,38 +456,6 @@ export function renderWeather(weather) {
     document.querySelector("#weather-date").textContent =
         date ? new Date(date).toLocaleDateString() : "Current conditions";
 
-    // Daily forecast
-    const forecast = document.querySelector("#weather-forecast");
-
-    forecast.innerHTML = weather.daily.data.map(day => {
-        const date = new Date(`${day.day}T12:00:00`);
-
-        const dayName = date.toLocaleDateString("en", {
-            weekday: "short"
-        });
-
-        return `
-            <div class="rounded-xl border border-slate-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-
-                <p class="text-sm font-semibold text-slate-500">
-                    ${dayName}
-                </p>
-
-                <div class="my-3 text-3xl">
-                    ${icons[day.weather] || "🌤️"}
-                </div>
-
-                <p class="min-h-10 text-xs text-slate-500">
-                    ${day.summary}
-                </p>
-
-                <p class="mt-2 text-xs font-bold text-green-800">
-                    ${day.day}
-                </p>
-
-            </div>
-        `;
-    }).join("");
 }
 
 

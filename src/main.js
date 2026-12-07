@@ -172,7 +172,6 @@ orderSelect.addEventListener("change", (event) => {
 
 
 
-
 // function longstring(data){
 //    let max = data[0].name
 //    for( let i=1;i< data.length;i++){
