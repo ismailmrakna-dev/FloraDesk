@@ -1,8 +1,8 @@
 import { fetchData } from "./api.js"
 import { loadData , loadVille, saveData} from "./storage.js"
 import { gestionEtat , renderStats, renderWeather, renderAlertStock,renderDetail,renderPagination,renderCategoryOptions} from "./ui.js"
-import { weatherVille, getWeather } from "./weather.js"
-import { planStats, ajoutePlant, deletePlant } from "./plants.js"
+import { getWeather } from "./weather.js"
+import { planStats, ajoutePlant, deletePlant , renderquantity, filterbyquantity} from "./plants.js"
 import {combineFilters } from "./filters.js"
 
 
@@ -18,19 +18,25 @@ const viewIventory=document.querySelector('#viewIventory')
 const modal = document.querySelector("#plant-modal")
 const btnClose = document.querySelector("#close-modal")
 
+/// weather containers
+const cityInput = document.querySelector("#weather-city");
+const searchBtn = document.querySelector("#weather-search-btn");
+const message = document.querySelector("#weather-message");
+
 let data = loadData();
 
 if (!data) {
     try {
         data = await fetchData();
-        saveData(data);
     } catch (error) {
         gestionEtat(notification,`"Failed to load plants:", ${error}`,"error")
         data = [];
     }
 }
-renderAlertStock(data)
+
 console.log(data)
+renderAlertStock(data)
+
 // render category
 renderCategoryOptions(data)
 const state = {
@@ -41,17 +47,24 @@ const state = {
     order: "asc",
     view:"grid"
 }
-
-const cityInput = document.querySelector("#weather-city");
-const searchBtn = document.querySelector("#weather-search-btn");
-const message = document.querySelector("#weather-message");
-let weatherday=loadVille()
-        if(!weatherday){
-         weatherday = await getWeather("Safi");
-}
-renderWeather(weatherday);
-
 ajoutePlant(data)
+const weatherdy = loadVille();
+
+if (!weatherdy) {
+  try {
+   const  weatherday = await getWeather("Safi");
+    if (weatherday) {
+        renderWeather(weatherday);
+    }
+  } catch (error) {
+    gestionEtat(message,`"Failed to load default weather:", ${error}`,"error")
+  }
+}
+if (weatherdy) {
+        renderWeather(weatherdy);
+
+    }
+
 async function searchWeather() {
     const city = cityInput.value.trim();
     if (!city) {
@@ -160,6 +173,12 @@ searchInput.addEventListener("input", (event) => {
 categorySelect.addEventListener("change", (event) => {
     state.category = event.target.value;
    renderPagination(combineFilters(data,state),20,state.view)
+
+
+
+
+
+   
 });
 stockSelect.addEventListener("change", (event) => {
    
@@ -175,41 +194,9 @@ orderSelect.addEventListener("change", (event) => {
    renderPagination(combineFilters(data,state),20,state.view)
 });
 
+const arr=filterbyquantity(data,30)
+renderquantity(arr)
 
 
 
 
-
-
-// function longstring(data){
-//    let max = data[0].name
-//    for( let i=1;i< data.length;i++){
-//        if(data[i].name.length>max.length)
-//          max=data[i].name
-
-//    }
-//    return max
-// }
-
-// function longstring1(data){
-//    let max = data.sort((a,b)=>b.name.length-a.name.length).map(p=>p.name)
-   
-//    return max[max.length-1]
-// }
-// console.log("Long name "+longstring1(data))
-// console.log("Long name "+longstring(data))
-// function price5(data){
-//    let max = data.filter((p)=>p.quantity<5).length
-//    return max
-// }
-// console.log("quantity + 5 : " + price5(data))
-
-
-// const obj=selectCategory(data)
-// function plcategory(obj){
-//    const arr=[]
-//    for ( const cle in obj){
-//        arr.push(cle,obj[cle].reduce((somme,pl)=>somme+(pl.quantity*pl.price),somme))
-//    }
-//    return arr.sort((a,b)=>)
-// }

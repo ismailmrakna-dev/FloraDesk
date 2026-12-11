@@ -3,7 +3,7 @@ import { saveData } from "./storage.js"
 
 const url='http://localhost:3000/plants'
 export async function fetchData() {
-    const res= await fetch("./plants.json")
+    const res = await fetch("./plants.json")
     if(!res.ok){
      throw new Error(`Response Status: ${res.status}`)
     }
